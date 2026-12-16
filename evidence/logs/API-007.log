@@ -1,0 +1,216 @@
+# Replay log API-007 — 2026-12-16T08:09:28+00:00
+wrote api/wrangler.jsonc (1317 chars)
+
+$ (cd /home/claude/replay/shop-mini/web && npm install server-only)  # exit=0 1.0s
+
+up to date, audited 692 packages in 944ms
+
+205 packages are looking for funding
+  run `npm fund` for details
+
+4 moderate severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-import@2.32.0
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   peer eslint@"^6.0.0 || ^7.0.0 || >=8.0.0" from @eslint-community/eslint-utils@4.10.1
+npm warn   node_modules/@eslint-community/eslint-utils
+npm warn     @eslint-community/eslint-utils@"^4.9.1" from @typescript-eslint/utils@8.76.0
+npm warn     node_modules/@typescript-eslint/utils
+npm warn     1 more (eslint)
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn   eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.2
+npm warn   node_modules/eslint-config-next
+npm warn   1 more (eslint-import-resolver-typescript)
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn     eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.2
+npm warn     node_modules/eslint-config-next
+npm warn     1 more (eslint-import-resolver-typescript)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   peer eslint@"^6.0.0 || ^7.0.0 || >=8.0.0" from @eslint-community/eslint-utils@4.10.1
+npm warn   node_modules/@eslint-community/eslint-utils
+npm warn     @eslint-community/eslint-utils@"^4.9.1" from @typescript-eslint/utils@8.76.0
+npm warn     node_modules/@typescript-eslint/utils
+npm warn     1 more (eslint)
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn   eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.2
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn     eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.2
+npm warn     node_modules/eslint-config-next
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-react@7.37.5
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   peer eslint@"^6.0.0 || ^7.0.0 || >=8.0.0" from @eslint-community/eslint-utils@4.10.1
+npm warn   node_modules/@eslint-community/eslint-utils
+npm warn     @eslint-community/eslint-utils@"^4.9.1" from @typescript-eslint/utils@8.76.0
+npm warn     node_modules/@typescript-eslint/utils
+npm warn     1 more (eslint)
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn   eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.2
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn     eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.2
+npm warn     node_modules/eslint-config-next
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   workerd@1.20261208.1 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+wrote web/wrangler.jsonc (1269 chars)
+wrote web/cloudflare-env.d.ts (322 chars)
+wrote web/src/lib/api.ts (1258 chars)
+wrote web/src/lib/products.ts (1436 chars)
+wrote web/src/app/products/[slug]/page.tsx (2507 chars)
+wrote web/.env.development (204 chars)
+wrote web/.env.production (171 chars)
+wrote web/src/components/CheckoutForm.tsx (4429 chars)
+wrote web/src/app/checkout/success/page.tsx (2112 chars)
+wrote web/src/lib/products.test.ts (1522 chars)
+merged scripts into web/package.json
+
+$ (cd /home/claude/replay/shop-mini/web && npm test)  # exit=0 2.9s
+
+> web@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/claude/replay/shop-mini/web
+
+
+ Test Files  4 passed (4)
+      Tests  13 passed (13)
+   Start at  15:09:29
+   Duration  2.48s (environment 74%, setup 18%, tests 4%, import 2%, transform 1%, worker 1%)
+
+    Isolate  4 workers spawned · ~473ms startup each (spawn + environment, per file)
+             at least ~1.42s faster with isolate: false — reuses workers across files instead of one per file
+
+
+CHECK PASS: web tests 13 %)
+
+    Isolate  4 workers spawned · ~473ms startup each (spawn + environment, per file)
+             at least ~1.42s faster with isolate: false — reuses workers across files instead of one per file
+
+
+
+$ (cd /home/claude/replay/shop-mini/web && npm run lint)  # exit=0 2.2s
+
+> web@0.1.0 lint
+> eslint
+
+
+
+$ (cd /home/claude/replay/shop-mini/web && npm run typecheck)  # exit=0 2.8s
+
+> web@0.1.0 typecheck
+> tsc --noEmit
+
+
+
+$ (cd /home/claude/replay/shop-mini/api && rm -rf .wrangler/state && npx wrangler d1 migrations apply shop-db --local)  # exit=0 2.8s
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌───────────────┐
+│ name          │
+├───────────────┤
+│ 0001_init.sql │
+├───────────────┤
+│ 0002_seed.sql │
+└───────────────┘
+? About to apply 2 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database shop-db (00000000-0000-0000-0000-000000000000) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 6 commands executed successfully.
+┌───────────────┬────────┐
+│ name          │ status │
+├───────────────┼────────┤
+│ 0001_init.sql │ ✅     │
+├───────────────┼────────┤
+│ 0002_seed.sql │ 🕒️    │
+└───────────────┴────────┘
+🌀 Executing on local database shop-db (00000000-0000-0000-0000-000000000000) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 2 commands executed successfully.
+┌───────────────┬────────┐
+│ name          │ status │
+├───────────────┼────────┤
+│ 0001_init.sql │ ✅     │
+├───────────────┼────────┤
+│ 0002_seed.sql │ ✅     │
+└───────────────┴────────┘
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+
+
+$ (cd /home/claude/replay/shop-mini/api && npm run build)  # exit=0 2.5s
+
+> api@0.0.1 build
+> nest build
+
+
+next dev attempts used: 1
+CHECK PASS: next dev reads API via service binding 200
+
+$ (cd /tmp/pw && node e2e-checkout.mjs)  # exit=0 1.8s
+08:10:14 products title: Sản phẩm | Shop Mini
+08:10:15 badge: Giỏ hàng có 1 sản phẩm
+08:10:15 cart: Tạm tính 318.000 ₫  Thanh toán
+08:10:15 validation errors: 3
+08:10:15 success: Cảm ơn bạn đã đặt hàng! 🎉 |  | Mã đơn: ORD-BD03BCB0 — người nhận: Phạm Thị D |  | Bình giữ nhiệt 500ml × 2 | 318.000 ₫ |  | Tổng: 318.000 ₫ |  | Tiếp tục mua sắm
+console problems: none
+
+CHECK PASS: browser E2E checkout (API-007) 08:10:14 products title: Sản phẩm | Shop Mini
+08:10:15 badge: Giỏ hàng có 1 sản phẩm
+08:10:15 cart: Tạm tính 318.000 ₫  Thanh toán
+08:10:15 validation errors: 3
+08:10:15 success: Cảm ơn bạn đã đặt hàng! 🎉 |  | Mã đơn: ORD-BD03BCB0 — người nhận: Phạm Thị D |  | Bình giữ nhiệt 500ml × 2 | 318.000 ₫ |  | Tổng: 318.000 ₫ |  | Tiếp tục mua sắm
+console problems: none
+
+CHECK PASS: stock decreased to 28 after order 
+
+$ (cd /tmp/pw && node e2e-error.mjs)  # exit=0 0.8s
+ERROR_BOUNDARY_SHOWN
+
+CHECK PASS: error boundary shown in browser when API down ERROR_BOUNDARY_SHOWN
+

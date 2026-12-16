@@ -1,0 +1,83 @@
+# Replay log API-002 — 2026-12-16T08:05:55+00:00
+
+$ (cd /home/claude/replay/shop-mini/api && mkdir -p migrations src/database)  # exit=0 0.0s
+
+wrote api/wrangler.jsonc (1295 chars)
+wrote api/migrations/0001_init.sql (1885 chars)
+wrote api/migrations/0002_seed.sql (1581 chars)
+wrote api/src/database/d1.types.ts (958 chars)
+wrote api/src/database/database.module.ts (577 chars)
+wrote api/src/types/cloudflare.d.ts (915 chars)
+wrote api/src/app.module.ts (353 chars)
+wrote api/src/health/health.controller.ts (751 chars)
+
+$ (cd /home/claude/replay/shop-mini/api && npx wrangler d1 migrations apply shop-db --local)  # exit=0 2.0s
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌───────────────┐
+│ name          │
+├───────────────┤
+│ 0001_init.sql │
+├───────────────┤
+│ 0002_seed.sql │
+└───────────────┘
+? About to apply 2 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database shop-db (00000000-0000-0000-0000-000000000000) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 6 commands executed successfully.
+┌───────────────┬────────┐
+│ name          │ status │
+├───────────────┼────────┤
+│ 0001_init.sql │ ✅     │
+├───────────────┼────────┤
+│ 0002_seed.sql │ 🕒️    │
+└───────────────┴────────┘
+🌀 Executing on local database shop-db (00000000-0000-0000-0000-000000000000) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 2 commands executed successfully.
+┌───────────────┬────────┐
+│ name          │ status │
+├───────────────┼────────┤
+│ 0001_init.sql │ ✅     │
+├───────────────┼────────┤
+│ 0002_seed.sql │ ✅     │
+└───────────────┴────────┘
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+
+
+$ (cd /home/claude/replay/shop-mini/api && npx wrangler d1 execute shop-db --local --command "UPDATE products SET stock = stock - 100 WHERE id = 6")  # exit=1 1.4s
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database shop-db (00000000-0000-0000-0000-000000000000) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mCHECK constraint failed: stock >= 0: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_CHECK)[0m
+
+
+🪵  Logs were written to "/root/.config/.wrangler/logs/wrangler-2026-12-16_08-05-58_435.log"
+
+CHECK PASS: CHECK constraint rejects negative stock m][0m [1mCHECK constraint failed: stock >= 0: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_CHECK)[0m
+
+
+🪵  Logs were written to "/root/.config/.wrangler/logs/wrangler-2026-12-16_08-05-58_435.log"
+
+
+$ (cd /home/claude/replay/shop-mini/api && npm run build)  # exit=0 1.9s
+
+> api@0.0.1 build
+> nest build
+
+
+CHECK PASS: health counts 8 products {"status":"ok","products":8}

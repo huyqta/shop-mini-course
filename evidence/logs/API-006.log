@@ -1,0 +1,83 @@
+# Replay log API-006 — 2026-12-16T08:06:39+00:00
+
+$ (cd /home/claude/replay/shop-mini/api && mkdir -p test)  # exit=0 0.0s
+
+wrote api/test/cloudflare-workers.mock.ts (300 chars)
+wrote api/vitest.config.ts (451 chars)
+wrote api/src/common/text.spec.ts (185 chars)
+wrote api/src/admin/admin.guard.spec.ts (1123 chars)
+wrote api/src/orders/orders.service.spec.ts (2554 chars)
+wrote api/scripts/smoke.mjs (1383 chars)
+merged scripts into api/package.json
+
+$ (cd /home/claude/replay/shop-mini/api && npm test)  # exit=0 1.0s
+
+> api@0.0.1 test
+> vitest run
+
+
+ RUN  v4.1.12 /home/claude/replay/shop-mini/api
+
+
+ Test Files  3 passed (3)
+      Tests  8 passed (8)
+   Start at  15:06:39
+   Duration  671ms (transform 92ms, setup 0ms, import 336ms, tests 11ms, environment 0ms)
+
+
+CHECK PASS: 8 api tests home/claude/replay/shop-mini/api
+
+
+ Test Files  3 passed (3)
+      Tests  8 passed (8)
+   Start at  15:06:39
+   Duration  671ms (transform 92ms, setup 0ms, import 336ms, tests 11ms, environment 0ms)
+
+
+
+$ (cd /home/claude/replay/shop-mini/api && npm run lint)  # exit=0 0.5s
+
+> api@0.0.1 lint
+> oxlint --type-aware src/
+
+
+
+$ (cd /home/claude/replay/shop-mini/api && npm run typecheck)  # exit=0 1.4s
+
+> api@0.0.1 typecheck
+> tsc --noEmit -p tsconfig.build.json
+
+
+
+$ (cd /home/claude/replay/shop-mini/api && npm run build)  # exit=0 1.9s
+
+> api@0.0.1 build
+> nest build
+
+
+
+$ (cd /home/claude/replay/shop-mini/api && npm run smoke)  # exit=0 0.3s
+
+> api@0.0.1 smoke
+> node scripts/smoke.mjs
+
+PASS  health: 200 (mong đợi 200)
+PASS  danh sách sản phẩm: 200 (mong đợi 200)
+PASS  lọc danh mục sai: 400 (mong đợi 400)
+PASS  chi tiết sản phẩm: 200 (mong đợi 200)
+PASS  sản phẩm không tồn tại: 404 (mong đợi 404)
+PASS  đơn hàng thiếu dữ liệu: 400 (mong đợi 400)
+PASS  admin không có token: 401 (mong đợi 401)
+
+✅ Tất cả đều đạt
+
+CHECK PASS: smoke all pass 200)
+PASS  danh sách sản phẩm: 200 (mong đợi 200)
+PASS  lọc danh mục sai: 400 (mong đợi 400)
+PASS  chi tiết sản phẩm: 200 (mong đợi 200)
+PASS  sản phẩm không tồn tại: 404 (mong đợi 404)
+PASS  đơn hàng thiếu dữ liệu: 400 (mong đợi 400)
+PASS  admin không có token: 401 (mong đợi 401)
+
+✅ Tất cả đều đạt
+

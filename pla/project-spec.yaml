@@ -1,0 +1,47 @@
+schema_version: "1.0"
+project_id: "shop-mini-cloudflare"
+title: "Shop Mini — Học Frontend React/Next.js, Backend NestJS và bảo mật Cloudflare qua một website bán hàng"
+content_language: vi          # chọn theo cài đặt của người dùng: trả lời tiếng Việt khi người dùng viết tiếng Việt
+domain: ["software", "cloud-devops", "security"]
+learner:
+  baseline: "Fresher/Junior: biết HTML/CSS/JS cơ bản, đã dùng Git ở mức commit/push"
+  target: "Tự xây, kiểm thử, deploy và bảo vệ một ứng dụng full-stack Next.js + NestJS trên Cloudflare Workers"
+  weekly_hours: 20
+  assistance_mode: guided_complete
+constraints:
+  budget_limit_usd: 0          # ngoại trừ tên miền (Giai đoạn 3), có phương án bỏ qua
+  hosting: "Cloudflare Workers Free + Cloudflare Free plan"
+  privacy: "chỉ dữ liệu mẫu; không dùng dữ liệu khách hàng thật"
+outcome:
+  demo: "Người lạ mở https://shop.<domain> trên điện thoại, tìm sản phẩm, đặt hàng, nhận mã ORD-XXXXXXXX; spam/bot bị chặn"
+  acceptance:
+    - "web/ và api/: lint, typecheck, test xanh; GitHub Actions xanh trên main"
+    - "Smoke test production 7/7 PASS"
+    - "cf-cache-status HIT cho GET /api/products; 429 khi spam POST /api/orders; 403 khi thiếu Turnstile"
+    - "Diễn tập rollback thành công"
+scope:
+  must_have:
+    - "Danh sách, tìm kiếm không dấu, lọc, chi tiết sản phẩm"
+    - "Giỏ hàng localStorage, thanh toán COD có validation"
+    - "API NestJS + D1: sản phẩm, đơn hàng (transaction, tồn kho), admin có token"
+    - "Custom domain, Workers Cache, WAF custom rules, rate limiting, Bot Fight Mode, Turnstile, CSP/HSTS"
+  out_of_scope: ["Thanh toán online", "Tài khoản khách hàng", "Upload ảnh", "Email", "Trang admin có UI"]
+stack:
+  decisions:
+    - "Next.js 16.5.2 + @opennextjs/cloudflare 1.21.0 (ADR-0001)"
+    - "NestJS 12 chạy trong Worker qua httpServerHandler (ADR-0002, có tiêu chí đạt/không đạt)"
+    - "Cloudflare D1 + SQL thuần (ADR-0003)"
+    - "Service Binding web→api; URL public cho trình duyệt (ADR-0004)"
+    - "Chốt chặn gói Free (ADR-0005)"
+  verified_versions: {node: "24.22.3 (+22.23.5)", npm: "11.19.1", wrangler: "4.173.1", next: "16.5.2", react: "19.3.1", nestjs: "12.x", opennext: "1.21.0"}
+  docs_accessed: "2026-12-16"
+risks:
+  - "NestJS không được hỗ trợ chính thức trên Workers; CPU 10 ms/request của gói Free (đo ở API-001/API-008)"
+  - "Workers Cache: tài liệu không nói rõ tính khả dụng trên gói Free; wrangler dev chưa giả lập"
+  - "Bot Fight Mode có thể challenge smoke test/monitor của chính mình; không bỏ qua được bằng custom rule"
+  - "Cấu hình dashboard Cloudflare không nằm trong Git (ghi lại trong notes/cloudflare-security.md)"
+  - "Tên miền là chi phí duy nhất (~10,44–10,46 USD/năm .com tại Cloudflare Registrar)"
+publication:
+  repository: null
+  visibility: "chưa chọn"
+  approval_required: true

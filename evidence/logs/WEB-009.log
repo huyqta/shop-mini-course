@@ -1,0 +1,105 @@
+# Replay log WEB-009 — 2026-12-16T08:04:59+00:00
+wrote web/scripts/check-worker-size.mjs (1156 chars)
+wrote web/.github/workflows/web.yml (1622 chars)
+merged scripts into web/package.json
+
+$ (cd /home/claude/replay/shop-mini/web && npx opennextjs-cloudflare build)  # exit=0 12.9s
+
+┌─────────────────────────────┐
+│ OpenNext — Cloudflare build │
+└─────────────────────────────┘
+
+App directory: /home/claude/replay/shop-mini/web
+Next.js version : 16.5.2
+@opennextjs/cloudflare version: 1.21.0
+@opennextjs/aws version: 4.3.0
+workerd compatibility_date: 2026-12-14
+
+┌─────────────────────────────────┐
+│ OpenNext — Building Next.js app │
+└─────────────────────────────────┘
+
+
+> web@0.1.0 build
+> next build
+
+▲ Next.js 16.5.2 (Turbopack)
+✓ Running next.config.ts took 815ms
+Using secrets defined in .dev.vars
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1246ms
+  Running TypeScript ...
+  Finished TypeScript in 2.4s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/17) ...
+  Generating static pages using 1 worker (4/17) 
+  Generating static pages using 1 worker (8/17) 
+  Generating static pages using 1 worker (12/17) 
+✓ Generating static pages using 1 worker (17/17) in 404ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /cart
+├ ○ /checkout
+├ ◐ /checkout/success
+├ ◐ /products
+└   /products/[slug]
+  ├ ◐ /products/[slug]
+  ├ ○ /products/so-tay-a5-kraft
+  ├ ○ /products/so-tay-lo-xo-b5
+  └ ○ [+6 more paths]
+
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+
+
+┌──────────────────────────────┐
+│ OpenNext — Generating bundle │
+└──────────────────────────────┘
+
+Bundling middleware function...
+Bundling static assets...
+Bundling cache assets...
+Building server function: default...
+Applying code patches: 2.308s
+# copyPackageTemplateFiles
+[35m⚙️ Bundling the OpenNext server...
+[0m
+[35mWorker saved in `.open-next/worker.js` 🚀
+[0m
+OpenNext build complete.
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+WARN Cache Components are not fully supported on Cloudflare yet. Track progress at https://github.com/opennextjs/opennextjs-cloudflare/pull/1318
+
+
+$ (cd /home/claude/replay/shop-mini/web && npm run check:size)  # exit=0 1.8s
+
+> web@0.1.0 check:size
+> node scripts/check-worker-size.mjs
+
+Kích thước Worker (gzip): 988.48 KiB / ngưỡng 2867 KiB
+✅ Đạt yêu cầu gói Free.
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+
+CHECK PASS: size check passes rker (gzip): 988.48 KiB / ngưỡng 2867 KiB
+✅ Đạt yêu cầu gói Free.
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+
+
+$ (cd /home/claude/replay/shop-mini && python3 -c "import yaml,sys;d=yaml.safe_load(open('.github/workflows/web.yml'));assert set(d['jobs'])=={'check','deploy'}")  # exit=0 0.0s
+

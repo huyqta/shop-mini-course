@@ -1,0 +1,60 @@
+# Replay log API-008 — 2026-12-16T08:10:20+00:00
+wrote api/.github/workflows/api.yml (1702 chars)
+
+$ (cd /home/claude/replay/shop-mini && python3 -c "import yaml;d=yaml.safe_load(open('.github/workflows/api.yml'));assert set(d['jobs'])=={'check','deploy'}")  # exit=0 0.1s
+
+
+$ (cd /home/claude/replay/shop-mini/api && npm ci && npm run lint && npm run typecheck && npm test && npm run build && npm run check:size)  # exit=0 15.9s
+
+added 327 packages, and audited 328 packages in 9s
+
+102 packages are looking for funding
+  run `npm fund` for details
+
+2 low severity vulnerabilities
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+
+> api@0.0.1 lint
+> oxlint --type-aware src/
+
+
+> api@0.0.1 typecheck
+> tsc --noEmit -p tsconfig.build.json
+
+
+> api@0.0.1 test
+> vitest run
+
+
+ RUN  v4.1.12 /home/claude/replay/shop-mini/api
+
+
+ Test Files  3 passed (3)
+      Tests  8 passed (8)
+   Start at  15:10:32
+   Duration  708ms (transform 102ms, setup 0ms, import 352ms, tests 13ms, environment 0ms)
+
+
+> api@0.0.1 build
+> nest build
+
+
+> api@0.0.1 check:size
+> node scripts/check-worker-size.mjs
+
+Kích thước Worker (gzip): 689.43 KiB / ngưỡng 2867 KiB
+✅ Đạt yêu cầu gói Free.
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   workerd@1.20261208.1 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+

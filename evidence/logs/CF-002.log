@@ -1,0 +1,42 @@
+# Replay log CF-002 — 2026-12-16T08:10:36+00:00
+wrote api/wrangler.jsonc (1527 chars)
+wrote api/src/products/products.controller.ts (1168 chars)
+wrote api/src/orders/orders.controller.ts (874 chars)
+wrote api/src/types/cloudflare.d.ts (1341 chars)
+wrote api/src/admin/admin.controller.ts (2630 chars)
+wrote api/test/cloudflare-workers.mock.ts (442 chars)
+
+$ (cd /home/claude/replay/shop-mini/api && npm test)  # exit=0 1.0s
+
+> api@0.0.1 test
+> vitest run
+
+
+ RUN  v4.1.12 /home/claude/replay/shop-mini/api
+
+
+ Test Files  3 passed (3)
+      Tests  8 passed (8)
+   Start at  15:10:36
+   Duration  683ms (transform 106ms, setup 0ms, import 339ms, tests 11ms, environment 0ms)
+
+
+CHECK PASS: api tests pass ome/claude/replay/shop-mini/api
+
+
+ Test Files  3 passed (3)
+      Tests  8 passed (8)
+   Start at  15:10:36
+   Duration  683ms (transform 106ms, setup 0ms, import 339ms, tests 11ms, environment 0ms)
+
+
+
+$ (cd /home/claude/replay/shop-mini/api && npm run build)  # exit=0 2.0s
+
+> api@0.0.1 build
+> nest build
+
+
+CHECK PASS: list cache headers {'Transfer-Encoding': 'chunked', 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60', 'ETag': 'W/"128-ozVFCil2OBEGLAOWig0+1P49IEI"', 'Vary': 'Origin', 'Cache-Tag': 'products', 'X-Powered-By': 'Express', 'Connection': 'close'}
+CHECK PASS: order no-store {'Transfer-Encoding': 'chunked', 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'ETag': 'W/"5a-b/j29dIX9+DseRUbGkBnur66jNE"', 'Vary': 'Origin', 'X-Powered-By': 'Express', 'Connection': 'close'}
+CHECK PASS: admin update still works when purge unavailable locally {"id":1,"slug":"so-tay-a5-kraft","name":"Sổ tay A5 bìa Kraft","description":"Sổ 120 trang giấy chấm (dot grid), bìa giấy Kraft thân thiện môi trường.","price":66000,"category":"so-tay","image":"/products/so-tay-a5-kraft.svg","stock":40}

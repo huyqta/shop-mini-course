@@ -1,0 +1,618 @@
+{
+  "schema_version": "1.0",
+  "method": "Fresh-workspace replay: code blocks extracted verbatim from issues/*.md, commands from the issues executed in order (replay.py). Cloud/dashboard steps NOT executed.",
+  "environment": {
+    "os": "Ubuntu 24.04 (Linux x64, cloud sandbox)",
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "wrangler": "4.173.1",
+    "next": "16.5.2",
+    "opennext": "1.21.0",
+    "nestjs_cli": "12.0.15",
+    "browser": "Chromium headless shell (Playwright)"
+  },
+  "reference_snapshots": {
+    "web-009": "4b3ee3b",
+    "web-api-007": "53a7ffe",
+    "web-cf-006": "a484712",
+    "api-008": "42293e0",
+    "api-cf-004": "714486f"
+  },
+  "issues": [
+    {
+      "issue_id": "FND-001",
+      "status": "reviewed",
+      "local_replay": "not_applicable",
+      "verified_at": null,
+      "commands": 0,
+      "acceptance_checks": [],
+      "log": null,
+      "not_executed": null
+    },
+    {
+      "issue_id": "ENV-001",
+      "status": "draft/unverified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:01:33+00:00",
+      "commands": 1,
+      "acceptance_checks": [
+        {
+          "criterion": "hello worker responds",
+          "result": "pass",
+          "detail": "Xin chào từ Cloudflare Workers! Bạn vừa gọi /kiem-tra\n"
+        }
+      ],
+      "log": "evidence/logs/ENV-001.log",
+      "not_executed": "Bước deploy/dashboard cần tài khoản Cloudflare/GitHub/domain của người học"
+    },
+    {
+      "issue_id": "WEB-001",
+      "status": "draft/unverified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:02:58+00:00",
+      "commands": 9,
+      "acceptance_checks": [
+        {
+          "criterion": "preview serves home",
+          "result": "pass",
+          "detail": "200"
+        },
+        {
+          "criterion": "gzip under 3 MiB",
+          "result": "pass",
+          "detail": "gzip: 886.15 KiB"
+        }
+      ],
+      "log": "evidence/logs/WEB-001.log",
+      "not_executed": "Bước deploy/dashboard cần tài khoản Cloudflare/GitHub/domain của người học"
+    },
+    {
+      "issue_id": "WEB-002",
+      "status": "verified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:03:06+00:00",
+      "commands": 2,
+      "acceptance_checks": [
+        {
+          "criterion": "home static",
+          "result": "pass",
+          "detail": ""
+        }
+      ],
+      "log": "evidence/logs/WEB-002.log",
+      "not_executed": null
+    },
+    {
+      "issue_id": "WEB-003",
+      "status": "verified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:03:11+00:00",
+      "commands": 4,
+      "acceptance_checks": [
+        {
+          "criterion": "8 images generated",
+          "result": "pass",
+          "detail": " tạo public/products/binh-nhua-tritan-700ml.svg\n8\n"
+        },
+        {
+          "criterion": "/products static",
+          "result": "pass",
+          "detail": ""
+        }
+      ],
+      "log": "evidence/logs/WEB-003.log",
+      "not_executed": null
+    },
+    {
+      "issue_id": "WEB-004",
+      "status": "verified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:04:05+00:00",
+      "commands": 2,
+      "acceptance_checks": [
+        {
+          "criterion": "8 product pages prerendered",
+          "result": "pass",
+          "detail": ""
+        },
+        {
+          "criterion": "detail 200 / unknown soft-404 with noindex",
+          "result": "pass",
+          "detail": "(200, 200)"
+        }
+      ],
+      "log": "evidence/logs/WEB-004.log",
+      "not_executed": null
+    },
+    {
+      "issue_id": "WEB-005",
+      "status": "verified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:04:11+00:00",
+      "commands": 2,
+      "acceptance_checks": [],
+      "log": "evidence/logs/WEB-005.log",
+      "not_executed": null
+    },
+    {
+      "issue_id": "WEB-006",
+      "status": "verified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:04:17+00:00",
+      "commands": 2,
+      "acceptance_checks": [
+        {
+          "criterion": "routes",
+          "result": "pass",
+          "detail": ""
+        }
+      ],
+      "log": "evidence/logs/WEB-006.log",
+      "not_executed": null
+    },
+    {
+      "issue_id": "WEB-007",
+      "status": "verified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:04:43+00:00",
+      "commands": 2,
+      "acceptance_checks": [
+        {
+          "criterion": "/products is PPR",
+          "result": "pass",
+          "detail": ""
+        },
+        {
+          "criterion": "accent-insensitive search",
+          "result": "pass",
+          "detail": "200"
+        }
+      ],
+      "log": "evidence/logs/WEB-007.log",
+      "not_executed": null
+    },
+    {
+      "issue_id": "WEB-008",
+      "status": "verified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:04:59+00:00",
+      "commands": 4,
+      "acceptance_checks": [
+        {
+          "criterion": "13 tests pass",
+          "result": "pass",
+          "detail": "%)\n\n    Isolate  4 workers spawned · ~438ms startup each (spawn + environment, per file)\n             at least ~1.31s faster with isolate: false — reuses workers across files instead of one per file\n\n"
+        }
+      ],
+      "log": "evidence/logs/WEB-008.log",
+      "not_executed": null
+    },
+    {
+      "issue_id": "WEB-009",
+      "status": "draft/unverified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:05:13+00:00",
+      "commands": 3,
+      "acceptance_checks": [
+        {
+          "criterion": "size check passes",
+          "result": "pass",
+          "detail": "rker (gzip): 988.48 KiB / ngưỡng 2867 KiB\n✅ Đạt yêu cầu gói Free.\n\u001b[33m▲ \u001b[43;33m[\u001b[43;30mWARNING\u001b[43;33m]\u001b[0m \u001b[1mProxy environment variables detected. We'll use your proxy for fetch requests.\u001b[0m\n\n\n"
+        }
+      ],
+      "log": "evidence/logs/WEB-009.log",
+      "not_executed": "Bước deploy/dashboard cần tài khoản Cloudflare/GitHub/domain của người học"
+    },
+    {
+      "issue_id": "API-001",
+      "status": "draft/unverified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:05:55+00:00",
+      "commands": 8,
+      "acceptance_checks": [
+        {
+          "criterion": "health ok",
+          "result": "pass",
+          "detail": "{\"status\":\"ok\"}"
+        },
+        {
+          "criterion": "CORS allowed origin",
+          "result": "pass",
+          "detail": "{'Access-Control-Allow-Origin': 'http://localhost:3000', 'Vary': 'Origin, Access-Control-Request-Headers', 'Access-Control-Allow-Methods': 'GET,POST,PATCH', 'X-Powered-By': 'Express', 'Connection': 'close'}"
+        },
+        {
+          "criterion": "CORS other origin rejected",
+          "result": "pass",
+          "detail": "{'Vary': 'Origin, Access-Control-Request-Headers', 'Access-Control-Allow-Methods': 'GET,POST,PATCH', 'X-Powered-By': 'Express', 'Connection': 'close'}"
+        },
+        {
+          "criterion": "api size ok",
+          "result": "pass",
+          "detail": " Worker (gzip): 684 KiB / ngưỡng 2867 KiB\n✅ Đạt yêu cầu gói Free.\n\u001b[33m▲ \u001b[43;33m[\u001b[43;30mWARNING\u001b[43;33m]\u001b[0m \u001b[1mProxy environment variables detected. We'll use your proxy for fetch requests.\u001b[0m\n\n\n"
+        }
+      ],
+      "log": "evidence/logs/API-001.log",
+      "not_executed": "Bước deploy/dashboard cần tài khoản Cloudflare/GitHub/domain của người học"
+    },
+    {
+      "issue_id": "API-002",
+      "status": "draft/unverified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:06:08+00:00",
+      "commands": 4,
+      "acceptance_checks": [
+        {
+          "criterion": "CHECK constraint rejects negative stock",
+          "result": "pass",
+          "detail": "m]\u001b[0m \u001b[1mCHECK constraint failed: stock >= 0: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_CHECK)\u001b[0m\n\n\n🪵  Logs were written to \"/root/.config/.wrangler/logs/wrangler-2026-12-16_08-05-58_435.log\"\n"
+        },
+        {
+          "criterion": "health counts 8 products",
+          "result": "pass",
+          "detail": "{\"status\":\"ok\",\"products\":8}"
+        }
+      ],
+      "log": "evidence/logs/API-002.log",
+      "not_executed": "Bước deploy/dashboard cần tài khoản Cloudflare/GitHub/domain của người học"
+    },
+    {
+      "issue_id": "API-003",
+      "status": "verified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:06:18+00:00",
+      "commands": 2,
+      "acceptance_checks": [
+        {
+          "criterion": "list paginated",
+          "result": "pass",
+          "detail": "{\"items\":[{\"id\":1,\"slug\":\"so-tay-a5-kraft\",\"name\":\"Sổ tay A5 bìa Kraft\",\"description\":\"Sổ 120 trang giấy chấm (dot grid)"
+        },
+        {
+          "criterion": "search",
+          "result": "pass",
+          "detail": "{\"items\":[{\"id\":1,\"slug\":\"so-tay-a5-kraft\",\"name\":\"Sổ tay A5 bìa Kraft\",\"description\":\"Sổ 120 trang giấy chấm (dot grid)"
+        },
+        {
+          "criterion": "filter",
+          "result": "pass",
+          "detail": "{\"items\":[{\"id\":4,\"slug\":\"but-gel-0-5\",\"name\":\"Bút gel 0.5mm (hộp 5 cây)\",\"descr"
+        },
+        {
+          "criterion": "?limit=500 -> 400",
+          "result": "pass",
+          "detail": "{\"message\":[\"limit must not be greater than 50\"],\"error\":\"Bad Request\",\"statusCode\":400}"
+        },
+        {
+          "criterion": "?category=xyz -> 400",
+          "result": "pass",
+          "detail": "{\"message\":[\"category must be one of the following values: so-tay, but, binh-nuoc\"],\"error\":\"Bad Request\",\"statusCode\":4"
+        },
+        {
+          "criterion": "?foo=1 -> 400",
+          "result": "pass",
+          "detail": "{\"message\":[\"property foo should not exist\"],\"error\":\"Bad Request\",\"statusCode\":400}"
+        },
+        {
+          "criterion": "detail 200",
+          "result": "pass",
+          "detail": ""
+        },
+        {
+          "criterion": "detail 404",
+          "result": "pass",
+          "detail": "{\"message\":\"Không tìm thấy sản phẩm \\\"khong-co\\\"\",\"error\":\"Not Found\",\"statusCode\":404}"
+        }
+      ],
+      "log": "evidence/logs/API-003.log",
+      "not_executed": null
+    },
+    {
+      "issue_id": "API-004",
+      "status": "verified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:06:28+00:00",
+      "commands": 2,
+      "acceptance_checks": [
+        {
+          "criterion": "order created 201 total 602000",
+          "result": "pass",
+          "detail": "{\"code\":\"ORD-5F2C43F2\",\"total\":602000}"
+        },
+        {
+          "criterion": "order detail",
+          "result": "pass",
+          "detail": "{\"code\":\"ORD-5F2C43F2\",\"fullName\":\"Nguyễn Văn A\",\"phone\":\"0912345678\",\"address\":\"12 Lý Thường Kiệt, Hà Nội\",\"note\":\"\",\"total\":602000,\"status\":\"pending"
+        },
+        {
+          "criterion": "stock decremented 12->9",
+          "result": "pass",
+          "detail": "roducts/but-may-kim-loai.svg\",\"stock\":9}"
+        },
+        {
+          "criterion": "order case -> 400",
+          "result": "pass",
+          "detail": "{\"message\":[\"customer.fullName must be longer than or equal to 2 characters\",\"customer.phone phải là số di động Việt Nam"
+        },
+        {
+          "criterion": "order case -> 409",
+          "result": "pass",
+          "detail": "{\"message\":\"\\\"Planner 2027\\\" chỉ còn 0 sản phẩm\",\"error\":\"Conflict\",\"statusCode\":409}"
+        },
+        {
+          "criterion": "order case -> 400",
+          "result": "pass",
+          "detail": "{\"message\":\"Sản phẩm id=999 không tồn tại\",\"error\":\"Bad Request\",\"statusCode\":400}"
+        },
+        {
+          "criterion": "order case -> 400",
+          "result": "pass",
+          "detail": "{\"message\":[\"items.0.property price should not exist\"],\"error\":\"Bad Request\",\"statusCode\":400}"
+        },
+        {
+          "criterion": "unknown order 404",
+          "result": "pass",
+          "detail": ""
+        }
+      ],
+      "log": "evidence/logs/API-004.log",
+      "not_executed": null
+    },
+    {
+      "issue_id": "API-005",
+      "status": "draft/unverified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:06:39+00:00",
+      "commands": 3,
+      "acceptance_checks": [
+        {
+          "criterion": "no token 401",
+          "result": "pass",
+          "detail": ""
+        },
+        {
+          "criterion": "wrong token 401",
+          "result": "pass",
+          "detail": ""
+        },
+        {
+          "criterion": "admin orders 200",
+          "result": "pass",
+          "detail": ""
+        },
+        {
+          "criterion": "create 201",
+          "result": "pass",
+          "detail": ""
+        },
+        {
+          "criterion": "duplicate 409",
+          "result": "pass",
+          "detail": ""
+        },
+        {
+          "criterion": "patch 200",
+          "result": "pass",
+          "detail": "{\"id\":3,\"slug\":\"planner-2027\",\"name\":\"Planner 2027\",\"description\":\"Lịch kế hoạch theo tuần cho năm 2027, bìa cứng.\",\"price\":119000,\"category\":\"so-tay\",\"image\":\"/products/planner-2027.svg\",\"stock\":15}"
+        },
+        {
+          "criterion": "patch bad id 400",
+          "result": "pass",
+          "detail": ""
+        },
+        {
+          "criterion": "new product searchable",
+          "result": "pass",
+          "detail": ""
+        }
+      ],
+      "log": "evidence/logs/API-005.log",
+      "not_executed": "Bước deploy/dashboard cần tài khoản Cloudflare/GitHub/domain của người học"
+    },
+    {
+      "issue_id": "API-006",
+      "status": "verified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:06:53+00:00",
+      "commands": 6,
+      "acceptance_checks": [
+        {
+          "criterion": "8 api tests",
+          "result": "pass",
+          "detail": "home/claude/replay/shop-mini/api\n\n\n Test Files  3 passed (3)\n      Tests  8 passed (8)\n   Start at  15:06:39\n   Duration  671ms (transform 92ms, setup 0ms, import 336ms, tests 11ms, environment 0ms)\n\n"
+        },
+        {
+          "criterion": "smoke all pass",
+          "result": "pass",
+          "detail": "200)\nPASS  danh sách sản phẩm: 200 (mong đợi 200)\nPASS  lọc danh mục sai: 400 (mong đợi 400)\nPASS  chi tiết sản phẩm: 200 (mong đợi 200)\nPASS  sản phẩm không tồn tại: 404 (mong đợi 404)\nPASS  đơn hàng thiếu dữ liệu: 400 (mong đợi 400)\nPASS  admin không có token: 401 (mong đợi 401)\n\n✅ Tất cả đều đạt\n"
+        }
+      ],
+      "log": "evidence/logs/API-006.log",
+      "not_executed": null
+    },
+    {
+      "issue_id": "API-007",
+      "status": "draft/unverified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:10:20+00:00",
+      "commands": 8,
+      "acceptance_checks": [
+        {
+          "criterion": "web tests 13",
+          "result": "pass",
+          "detail": "%)\n\n    Isolate  4 workers spawned · ~473ms startup each (spawn + environment, per file)\n             at least ~1.42s faster with isolate: false — reuses workers across files instead of one per file\n\n"
+        },
+        {
+          "criterion": "next dev reads API via service binding",
+          "result": "pass",
+          "detail": "200"
+        },
+        {
+          "criterion": "browser E2E checkout (API-007)",
+          "result": "pass",
+          "detail": "08:10:14 products title: Sản phẩm | Shop Mini\n08:10:15 badge: Giỏ hàng có 1 sản phẩm\n08:10:15 cart: Tạm tính 318.000 ₫  Thanh toán\n08:10:15 validation errors: 3\n08:10:15 success: Cảm ơn bạn đã đặt hàng! 🎉 |  | Mã đơn: ORD-BD03BCB0 — người nhận: Phạm Thị D |  | Bình giữ nhiệt 500ml × 2 | 318.000 ₫ | "
+        },
+        {
+          "criterion": "stock decreased to 28 after order",
+          "result": "pass",
+          "detail": ""
+        },
+        {
+          "criterion": "error boundary shown in browser when API down",
+          "result": "pass",
+          "detail": "ERROR_BOUNDARY_SHOWN\n"
+        }
+      ],
+      "log": "evidence/logs/API-007.log",
+      "not_executed": "Bước deploy/dashboard cần tài khoản Cloudflare/GitHub/domain của người học"
+    },
+    {
+      "issue_id": "API-008",
+      "status": "draft/unverified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:10:36+00:00",
+      "commands": 2,
+      "acceptance_checks": [],
+      "log": "evidence/logs/API-008.log",
+      "not_executed": "Bước deploy/dashboard cần tài khoản Cloudflare/GitHub/domain của người học"
+    },
+    {
+      "issue_id": "CF-001",
+      "status": "draft/unverified",
+      "local_replay": "not_applicable",
+      "verified_at": null,
+      "commands": 0,
+      "acceptance_checks": [],
+      "log": null,
+      "not_executed": "Bước deploy/dashboard cần tài khoản Cloudflare/GitHub/domain của người học"
+    },
+    {
+      "issue_id": "CF-002",
+      "status": "draft/unverified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:10:47+00:00",
+      "commands": 2,
+      "acceptance_checks": [
+        {
+          "criterion": "api tests pass",
+          "result": "pass",
+          "detail": "ome/claude/replay/shop-mini/api\n\n\n Test Files  3 passed (3)\n      Tests  8 passed (8)\n   Start at  15:10:36\n   Duration  683ms (transform 106ms, setup 0ms, import 339ms, tests 11ms, environment 0ms)\n\n"
+        },
+        {
+          "criterion": "list cache headers",
+          "result": "pass",
+          "detail": "{'Transfer-Encoding': 'chunked', 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60', 'ETag': 'W/\"128-ozVFCil2OBEGLAOWig0+1P49IEI\"', 'Vary': 'Origin', 'Cache-Tag': 'products', 'X-Powered-By': 'Express', 'Connection': 'close'}"
+        },
+        {
+          "criterion": "order no-store",
+          "result": "pass",
+          "detail": "{'Transfer-Encoding': 'chunked', 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'ETag': 'W/\"5a-b/j29dIX9+DseRUbGkBnur66jNE\"', 'Vary': 'Origin', 'X-Powered-By': 'Express', 'Connection': 'close'}"
+        },
+        {
+          "criterion": "admin update still works when purge unavailable locally",
+          "result": "pass",
+          "detail": "{\"id\":1,\"slug\":\"so-tay-a5-kraft\",\"name\":\"Sổ tay A5 bìa Kraft\",\"description\":\"Sổ 120 trang giấy chấm (dot grid), bìa giấy Kraft thân thiện môi trường.\",\"price\":66000,\"category\":\"so-tay\",\"image\":\"/products/so-tay-a5-kraft.svg\",\"stock\":40}"
+        }
+      ],
+      "log": "evidence/logs/CF-002.log",
+      "not_executed": "Bước deploy/dashboard cần tài khoản Cloudflare/GitHub/domain của người học"
+    },
+    {
+      "issue_id": "CF-003",
+      "status": "draft/unverified",
+      "local_replay": "not_applicable",
+      "verified_at": null,
+      "commands": 0,
+      "acceptance_checks": [],
+      "log": null,
+      "not_executed": "Bước deploy/dashboard cần tài khoản Cloudflare/GitHub/domain của người học"
+    },
+    {
+      "issue_id": "CF-004",
+      "status": "draft/unverified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:10:57+00:00",
+      "commands": 2,
+      "acceptance_checks": [
+        {
+          "criterion": "local run: no 429 (no zone rule)",
+          "result": "pass",
+          "detail": "0\n#3: 400\n#4: 400\n#5: 400\n#6: 400\n#7: 400\n#8: 400\n#9: 400\n#10: 400\n#11: 400\n#12: 400\n#13: 400\n#14: 400\n#15: 400\nTổng hợp theo mã HTTP: { '400': 15 }\nℹ️ Chưa thấy 429: kiểm tra lại rule trên dashboard\n"
+        }
+      ],
+      "log": "evidence/logs/CF-004.log",
+      "not_executed": "Bước deploy/dashboard cần tài khoản Cloudflare/GitHub/domain của người học"
+    },
+    {
+      "issue_id": "CF-005",
+      "status": "draft/unverified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:11:44+00:00",
+      "commands": 11,
+      "acceptance_checks": [
+        {
+          "criterion": "11 api tests",
+          "result": "pass",
+          "detail": "e/claude/replay/shop-mini/api\n\n\n Test Files  4 passed (4)\n      Tests  11 passed (11)\n   Start at  15:10:58\n   Duration  935ms (transform 112ms, setup 0ms, import 469ms, tests 18ms, environment 0ms)\n\n"
+        },
+        {
+          "criterion": "no token 403",
+          "result": "pass",
+          "detail": "{\"message\":\"Thiếu xác minh chống bot (Turnstile)\",\"error\":\"Forbidden\",\"statusCode\":403}"
+        },
+        {
+          "criterion": "dummy token + test secret 201 (real siteverify)",
+          "result": "pass",
+          "detail": "{\"code\":\"ORD-95DD40BE\",\"total\":48000}"
+        },
+        {
+          "criterion": "smoke pass",
+          "result": "pass",
+          "detail": "danh sách sản phẩm: 200 (mong đợi 200)\nPASS  lọc danh mục sai: 400 (mong đợi 400)\nPASS  chi tiết sản phẩm: 200 (mong đợi 200)\nPASS  sản phẩm không tồn tại: 404 (mong đợi 404)\nPASS  đơn hàng không có token chống bot: 403 (mong đợi 403)\nPASS  admin không có token: 401 (mong đợi 401)\n\n✅ Tất cả đều đạt\n"
+        },
+        {
+          "criterion": "web tests",
+          "result": "pass",
+          "detail": ""
+        },
+        {
+          "criterion": "browser E2E with Turnstile",
+          "result": "pass",
+          "detail": "08:11:36 products title: Sản phẩm | Shop Mini\n08:11:37 badge: Giỏ hàng có 1 sản phẩm\n08:11:37 cart: Tạm tính 318.000 ₫  Thanh toán\n08:11:37 validation errors: 3\n08:11:39 turnstile token ready\n08:11:40 success: Cảm ơn bạn đã đặt hàng! 🎉 |  | Mã đơn: ORD-8CB6F07A — người nhận: Phạm Thị D |  | Bình giữ"
+        }
+      ],
+      "log": "evidence/logs/CF-005.log",
+      "not_executed": "Bước deploy/dashboard cần tài khoản Cloudflare/GitHub/domain của người học"
+    },
+    {
+      "issue_id": "CF-006",
+      "status": "draft/unverified",
+      "local_replay": "verified-local",
+      "verified_at": "2026-12-16T08:12:23+00:00",
+      "commands": 4,
+      "acceptance_checks": [
+        {
+          "criterion": "security headers present",
+          "result": "pass",
+          "detail": "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' http://localhost:8787; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-actio"
+        },
+        {
+          "criterion": "E2E with CSP: success and no CSP violations",
+          "result": "pass",
+          "detail": "08:12:15 products title: Sản phẩm | Shop Mini\n08:12:16 badge: Giỏ hàng có 1 sản phẩm\n08:12:16 cart: Tạm tính 318.000 ₫  Thanh toán\n08:12:16 validation errors: 3\n08:12:18 turnstile token ready\n08:12:19 success: Cảm ơn bạn đã đặt hàng! 🎉 |  | Mã đơn: ORD-56AF5410 — người nhận: Phạm Thị D |  | Bình giữ"
+        }
+      ],
+      "log": "evidence/logs/CF-006.log",
+      "not_executed": "Bước deploy/dashboard cần tài khoản Cloudflare/GitHub/domain của người học"
+    },
+    {
+      "issue_id": "CAP-001",
+      "status": "draft/unverified",
+      "local_replay": "not_applicable",
+      "verified_at": null,
+      "commands": 0,
+      "acceptance_checks": [],
+      "log": null,
+      "not_executed": "Bước deploy/dashboard cần tài khoản Cloudflare/GitHub/domain của người học"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+# Replay log CF-006 — 2026-12-16T08:11:44+00:00
+wrote web/next.config.ts (2323 chars)
+
+$ (cd /home/claude/replay/shop-mini/web && npm run lint)  # exit=0 1.9s
+
+> web@0.1.0 lint
+> eslint
+
+
+
+$ (cd /home/claude/replay/shop-mini/web && npm run typecheck)  # exit=0 1.8s
+
+> web@0.1.0 typecheck
+> tsc --noEmit
+
+
+
+$ (cd /home/claude/replay/shop-mini/api && npm run build)  # exit=0 2.6s
+
+> api@0.0.1 build
+> nest build
+
+
+CHECK PASS: security headers present default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' http://localhost:8787; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+
+$ (cd /tmp/pw && node e2e-checkout.mjs)  # exit=0 4.5s
+08:12:15 products title: Sản phẩm | Shop Mini
+08:12:16 badge: Giỏ hàng có 1 sản phẩm
+08:12:16 cart: Tạm tính 318.000 ₫  Thanh toán
+08:12:16 validation errors: 3
+08:12:18 turnstile token ready
+08:12:19 success: Cảm ơn bạn đã đặt hàng! 🎉 |  | Mã đơn: ORD-56AF5410 — người nhận: Phạm Thị D |  | Bình giữ nhiệt 500ml × 2 | 318.000 ₫ |  | Tổng: 318.000 ₫ |  | Tiếp tục mua sắm
+console problems: none
+
+CHECK PASS: E2E with CSP: success and no CSP violations 08:12:15 products title: Sản phẩm | Shop Mini
+08:12:16 badge: Giỏ hàng có 1 sản phẩm
+08:12:16 cart: Tạm tính 318.000 ₫  Thanh toán
+08:12:16 validation errors: 3
+08:12:18 turnstile token ready
+08:12:19 success: Cảm ơn bạn đã đặt hàng! 🎉 |  | Mã đơn: ORD-56AF5410 — người nhận: Phạm Thị D |  | Bình giữ nhiệt 500ml × 2 | 318.000 ₫ |  | Tổng: 318.000 ₫ |  | Tiếp tục mua sắm
+console problems: none
+

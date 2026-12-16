@@ -1,0 +1,144 @@
+# Replay log CF-005 — 2026-12-16T08:10:57+00:00
+
+$ (cd /home/claude/replay/shop-mini/api && mkdir -p src/turnstile)  # exit=0 0.0s
+
+wrote api/src/turnstile/turnstile.guard.ts (2020 chars)
+wrote api/src/turnstile/turnstile.guard.spec.ts (1790 chars)
+wrote api/src/orders/orders.controller.ts (1077 chars)
+wrote api/src/orders/orders.module.ts (651 chars)
+wrote api/src/app.setup.ts (1177 chars)
+wrote api/src/types/cloudflare.d.ts (1441 chars)
+wrote api/.dev.vars.example (286 chars)
+wrote api/scripts/smoke.mjs (1394 chars)
+
+$ (cd /home/claude/replay/shop-mini/api && cp .dev.vars.example .dev.vars)  # exit=0 0.0s
+
+
+$ (cd /home/claude/replay/shop-mini/api && npm test)  # exit=0 1.3s
+
+> api@0.0.1 test
+> vitest run
+
+
+ RUN  v4.1.12 /home/claude/replay/shop-mini/api
+
+
+ Test Files  4 passed (4)
+      Tests  11 passed (11)
+   Start at  15:10:58
+   Duration  935ms (transform 112ms, setup 0ms, import 469ms, tests 18ms, environment 0ms)
+
+
+CHECK PASS: 11 api tests e/claude/replay/shop-mini/api
+
+
+ Test Files  4 passed (4)
+      Tests  11 passed (11)
+   Start at  15:10:58
+   Duration  935ms (transform 112ms, setup 0ms, import 469ms, tests 18ms, environment 0ms)
+
+
+
+$ (cd /home/claude/replay/shop-mini/api && npm run lint)  # exit=0 0.4s
+
+> api@0.0.1 lint
+> oxlint --type-aware src/
+
+
+
+$ (cd /home/claude/replay/shop-mini/api && npm run typecheck)  # exit=0 1.4s
+
+> api@0.0.1 typecheck
+> tsc --noEmit -p tsconfig.build.json
+
+
+
+$ (cd /home/claude/replay/shop-mini/api && npm run build)  # exit=0 2.0s
+
+> api@0.0.1 build
+> nest build
+
+
+CHECK PASS: no token 403 {"message":"Thiếu xác minh chống bot (Turnstile)","error":"Forbidden","statusCode":403}
+CHECK PASS: dummy token + test secret 201 (real siteverify) {"code":"ORD-95DD40BE","total":48000}
+
+$ (cd /home/claude/replay/shop-mini/api && npm run smoke)  # exit=0 0.3s
+
+> api@0.0.1 smoke
+> node scripts/smoke.mjs
+
+PASS  health: 200 (mong đợi 200)
+PASS  danh sách sản phẩm: 200 (mong đợi 200)
+PASS  lọc danh mục sai: 400 (mong đợi 400)
+PASS  chi tiết sản phẩm: 200 (mong đợi 200)
+PASS  sản phẩm không tồn tại: 404 (mong đợi 404)
+PASS  đơn hàng không có token chống bot: 403 (mong đợi 403)
+PASS  admin không có token: 401 (mong đợi 401)
+
+✅ Tất cả đều đạt
+
+CHECK PASS: smoke pass danh sách sản phẩm: 200 (mong đợi 200)
+PASS  lọc danh mục sai: 400 (mong đợi 400)
+PASS  chi tiết sản phẩm: 200 (mong đợi 200)
+PASS  sản phẩm không tồn tại: 404 (mong đợi 404)
+PASS  đơn hàng không có token chống bot: 403 (mong đợi 403)
+PASS  admin không có token: 401 (mong đợi 401)
+
+✅ Tất cả đều đạt
+
+wrote web/src/components/TurnstileWidget.tsx (2296 chars)
+wrote web/src/components/CheckoutForm.tsx (5261 chars)
+wrote web/.env.development (368 chars)
+wrote web/.env.production (307 chars)
+
+$ (cd /home/claude/replay/shop-mini/web && npm run lint)  # exit=0 2.2s
+
+> web@0.1.0 lint
+> eslint
+
+
+
+$ (cd /home/claude/replay/shop-mini/web && npm run typecheck)  # exit=0 2.5s
+
+> web@0.1.0 typecheck
+> tsc --noEmit
+
+
+
+$ (cd /home/claude/replay/shop-mini/web && npm test)  # exit=0 3.0s
+
+> web@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/claude/replay/shop-mini/web
+
+
+ Test Files  4 passed (4)
+      Tests  13 passed (13)
+   Start at  15:11:14
+   Duration  2.59s (environment 76%, setup 16%, tests 4%, import 2%, transform 1%, worker 1%)
+
+    Isolate  4 workers spawned · ~509ms startup each (spawn + environment, per file)
+             at least ~1.53s faster with isolate: false — reuses workers across files instead of one per file
+
+
+CHECK PASS: web tests 
+
+$ (cd /tmp/pw && node e2e-checkout.mjs)  # exit=0 4.2s
+08:11:36 products title: Sản phẩm | Shop Mini
+08:11:37 badge: Giỏ hàng có 1 sản phẩm
+08:11:37 cart: Tạm tính 318.000 ₫  Thanh toán
+08:11:37 validation errors: 3
+08:11:39 turnstile token ready
+08:11:40 success: Cảm ơn bạn đã đặt hàng! 🎉 |  | Mã đơn: ORD-8CB6F07A — người nhận: Phạm Thị D |  | Bình giữ nhiệt 500ml × 2 | 318.000 ₫ |  | Tổng: 318.000 ₫ |  | Tiếp tục mua sắm
+console problems: none
+
+CHECK PASS: browser E2E with Turnstile 08:11:36 products title: Sản phẩm | Shop Mini
+08:11:37 badge: Giỏ hàng có 1 sản phẩm
+08:11:37 cart: Tạm tính 318.000 ₫  Thanh toán
+08:11:37 validation errors: 3
+08:11:39 turnstile token ready
+08:11:40 success: Cảm ơn bạn đã đặt hàng! 🎉 |  | Mã đơn: ORD-8CB6F07A — người nhận: Phạm Thị D |  | Bình giữ nhiệt 500ml × 2 | 318.000 ₫ |  | Tổng: 318.000 ₫ |  | Tiếp tục mua sắm
+console problems: none
+

@@ -1,0 +1,1305 @@
+{
+  "schema_version": "1.0",
+  "project_id": "shop-mini-cloudflare",
+  "content_language": "vi",
+  "domain": [
+    "software",
+    "cloud-devops",
+    "security"
+  ],
+  "assistance_mode": "guided_complete",
+  "weekly_hours": 20,
+  "total_estimated_hours": 115,
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "M0 · Khởi động: nền tảng & môi trường",
+      "gate": "Worker 'hello' trả lời curl trên máy; notes/foundations.md và environment-snapshot.md đã commit"
+    },
+    {
+      "id": "M1",
+      "title": "M1 · Giai đoạn 1: Frontend Next.js trên Cloudflare Workers",
+      "gate": "shop-web.<subdomain>.workers.dev chạy đủ luồng duyệt → giỏ → thanh toán; CI xanh; 13 test đạt; gzip < 3 MB"
+    },
+    {
+      "id": "M2",
+      "title": "M2 · Giai đoạn 2: Backend NestJS + D1 trên Workers",
+      "gate": "Đơn hàng thật lưu D1 và trừ kho; smoke production 7/7; ADR-0002 có số đo CPU; diễn tập rollback thành công"
+    },
+    {
+      "id": "M3",
+      "title": "M3 · Giai đoạn 3: Domain, caching, firewall, chống bot",
+      "gate": "shop/api trên domain riêng; cf-cache-status HIT; WAF 403 cho dò quét; 429 khi spam; 403 khi thiếu Turnstile; header CSP/HSTS"
+    },
+    {
+      "id": "M4",
+      "title": "M4 · Tốt nghiệp",
+      "gate": "Người lạ đặt được đơn trên điện thoại; 2 postmortem diễn tập; README portfolio; 5 câu tự đánh giá"
+    }
+  ],
+  "issues": [
+    {
+      "id": "FND-001",
+      "title": "Nền tảng & thuật ngữ trước khi code",
+      "milestone": "M0",
+      "depends_on": [],
+      "kind": "foundations",
+      "estimated_hours": 4,
+      "verification_status": "reviewed",
+      "verification_evidence": null,
+      "learning_objectives": [
+        "Giải thích luồng request DNS → TLS → Worker → HTML",
+        "Phân biệt SSR/SSG/CSR/PPR và chỉ ra nơi dùng trong Shop Mini",
+        "Nắm giới hạn gói Workers Free"
+      ],
+      "steps": [
+        "Đọc glossary mục 1–2",
+        "Quan sát request bằng DevTools",
+        "Chạy 3 đoạn JS trong Console",
+        "Đọc kiến trúc mục tiêu",
+        "Viết notes/foundations.md"
+      ],
+      "deliverables": [
+        "notes/foundations.md"
+      ],
+      "acceptance_criteria": [
+        "Trả lời đúng 6 câu self-check bằng ví dụ của riêng mình"
+      ],
+      "verification": [
+        "Mentor/peer review notes/foundations.md"
+      ],
+      "knowledge": [
+        "docs/glossary.md",
+        "docs/architecture.md"
+      ],
+      "troubleshooting": [
+        "Không thấy request trong Network: mở DevTools trước khi reload"
+      ],
+      "reflection": "Điều gì ở Workers khác nhất so với server truyền thống, và nó ảnh hưởng cách viết code thế nào?",
+      "labels": [
+        "onboarding",
+        "reviewed"
+      ],
+      "issue_file": "issues/FND-001.md"
+    },
+    {
+      "id": "ENV-001",
+      "title": "Chuẩn bị môi trường & smoke test Worker đầu tiên",
+      "milestone": "M0",
+      "depends_on": [
+        "FND-001"
+      ],
+      "kind": "environment",
+      "estimated_hours": 4,
+      "verification_status": "draft/unverified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Cài Node 24 LTS/npm 11/Git/VS Code (WSL 2 trên Windows)",
+        "Đăng nhập Wrangler",
+        "Chạy Worker đầu tiên bằng workerd"
+      ],
+      "steps": [
+        "Cài WSL 2 (Windows)",
+        "Cài Node 24 bằng nvm",
+        "Cấu hình Git",
+        "Tạo repo shop-mini",
+        "Tạo tài khoản Cloudflare + subdomain",
+        "wrangler login",
+        "Smoke test hello worker",
+        "Deploy thử và xoá (tuỳ chọn)",
+        "Ghi environment snapshot"
+      ],
+      "deliverables": [
+        "Repo shop-mini",
+        "notes/environment-snapshot.md"
+      ],
+      "acceptance_criteria": [
+        "curl localhost:8787/kiem-tra trả câu chào",
+        "wrangler whoami hiện tài khoản"
+      ],
+      "verification": [
+        "Replay: hello worker trên workerd (evidence)"
+      ],
+      "knowledge": [
+        "docs/environment.md"
+      ],
+      "troubleshooting": [
+        "npm 10 lỗi edgesOut → npm i -g npm@11",
+        "Cổng 8787 bận → --port"
+      ],
+      "reflection": "Vì sao nên smoke test môi trường trước khi bắt đầu dự án?",
+      "labels": [
+        "onboarding",
+        "needs-cloudflare-account"
+      ],
+      "issue_file": "issues/ENV-001.md"
+    },
+    {
+      "id": "WEB-001",
+      "title": "Khởi tạo Next.js 16 + OpenNext và deploy lần đầu lên Workers",
+      "milestone": "M1",
+      "depends_on": [
+        "ENV-001"
+      ],
+      "kind": "lab",
+      "estimated_hours": 4,
+      "verification_status": "draft/unverified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Hiểu vai trò adapter OpenNext",
+        "Cấu hình wrangler.jsonc, open-next.config.ts không dùng R2",
+        "Chạy trong runtime Workers local"
+      ],
+      "steps": [
+        "create-next-app",
+        "Cài OpenNext + Wrangler",
+        "Cấu hình next.config.ts",
+        "open-next.config.ts static assets cache",
+        "wrangler.jsonc",
+        ".dev.vars, _headers, .gitignore, ESLint ignore",
+        "Scripts",
+        "Trang chủ + preview + đo gzip",
+        "Deploy",
+        "Commit"
+      ],
+      "deliverables": [
+        "web/ với cấu hình OpenNext",
+        "URL shop-web.<subdomain>.workers.dev"
+      ],
+      "acceptance_criteria": [
+        "preview trả 'Xin chào, Shop Mini!'",
+        "gzip < 3 MB",
+        "Không commit .dev.vars"
+      ],
+      "verification": [
+        "Replay: lint, build, preview 200, dry-run gzip"
+      ],
+      "knowledge": [
+        "ADR-0001",
+        "OpenNext docs"
+      ],
+      "troubleshooting": [
+        "Thiếu open-next.config.ts",
+        "ESLint quét .open-next",
+        "Windows thuần → WSL"
+      ],
+      "reflection": "Vì sao deploy ngay từ bài đầu tiên?",
+      "labels": [
+        "phase-1",
+        "needs-cloudflare-account"
+      ],
+      "issue_file": "issues/WEB-001.md"
+    },
+    {
+      "id": "WEB-002",
+      "title": "Layout chung, font tiếng Việt và theme Tailwind v4",
+      "milestone": "M1",
+      "depends_on": [
+        "WEB-001"
+      ],
+      "kind": "lab",
+      "estimated_hours": 4,
+      "verification_status": "verified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Layout/Server Component",
+        "next/font, @theme design token"
+      ],
+      "steps": [
+        "globals.css theme",
+        "Header",
+        "Footer",
+        "layout.tsx",
+        "page.tsx + not-found.tsx",
+        "Chạy & build"
+      ],
+      "deliverables": [
+        "Header/Footer/404"
+      ],
+      "acceptance_criteria": [
+        "Build có ○ /",
+        "Font Be Vietnam Pro hiển thị dấu đúng"
+      ],
+      "verification": [
+        "Replay: lint + build"
+      ],
+      "knowledge": [
+        "next/font docs"
+      ],
+      "troubleshooting": [
+        "Failed to fetch font khi build offline"
+      ],
+      "reflection": "Cache Components phản ứng thế nào với new Date() trong Footer?",
+      "labels": [
+        "phase-1",
+        "verified"
+      ],
+      "issue_file": "issues/WEB-002.md"
+    },
+    {
+      "id": "WEB-003",
+      "title": "Dữ liệu sản phẩm, TypeScript types và trang danh sách",
+      "milestone": "M1",
+      "depends_on": [
+        "WEB-002"
+      ],
+      "kind": "lab",
+      "estimated_hours": 4,
+      "verification_status": "verified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Type/interface, union type",
+        "Async Server Component",
+        "next/image và CLS"
+      ],
+      "steps": [
+        "types.ts",
+        "products.ts mock",
+        "format.ts",
+        "Script tạo ảnh SVG",
+        "ProductCard",
+        "Trang /products",
+        "Build"
+      ],
+      "deliverables": [
+        "/products với 8 sản phẩm"
+      ],
+      "acceptance_criteria": [
+        "○ /products",
+        "Giá dạng 65.000 ₫"
+      ],
+      "verification": [
+        "Replay: 8 ảnh, lint, build"
+      ],
+      "knowledge": [
+        "TypeScript handbook"
+      ],
+      "troubleshooting": [
+        "Ảnh không hiện: đường dẫn /products/..."
+      ],
+      "reflection": "Vì sao hàm mock vẫn là async?",
+      "labels": [
+        "phase-1",
+        "verified"
+      ],
+      "issue_file": "issues/WEB-003.md"
+    },
+    {
+      "id": "WEB-004",
+      "title": "Trang chi tiết sản phẩm: route động, SEO và 404",
+      "milestone": "M1",
+      "depends_on": [
+        "WEB-003"
+      ],
+      "kind": "lab",
+      "estimated_hours": 3,
+      "verification_status": "verified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "params là Promise",
+        "generateStaticParams/generateMetadata",
+        "Soft 404 khi streaming"
+      ],
+      "steps": [
+        "Tạo [slug]/page.tsx",
+        "Build",
+        "Đo mã HTTP bằng next start",
+        "Kiểm tra trình duyệt"
+      ],
+      "deliverables": [
+        "Trang chi tiết"
+      ],
+      "acceptance_criteria": [
+        "8 trang SSG",
+        "Slug sai có noindex"
+      ],
+      "verification": [
+        "Replay: build + next start 200/200+noindex"
+      ],
+      "knowledge": [
+        "Next.js docs: loading.md Status codes"
+      ],
+      "troubleshooting": [
+        "Nhầm 200 là lỗi"
+      ],
+      "reflection": "Vì sao mã 200 + noindex vẫn chấp nhận được cho SEO?",
+      "labels": [
+        "phase-1",
+        "verified"
+      ],
+      "issue_file": "issues/WEB-004.md"
+    },
+    {
+      "id": "WEB-005",
+      "title": "Giỏ hàng: useReducer, Context và localStorage",
+      "milestone": "M1",
+      "depends_on": [
+        "WEB-004"
+      ],
+      "kind": "lab",
+      "estimated_hours": 5,
+      "verification_status": "verified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Reducer thuần + immutability",
+        "Context Provider",
+        "Hydration và cờ ready"
+      ],
+      "steps": [
+        "cart.ts",
+        "CartContext",
+        "AddToCartButton",
+        "CartBadge + Header",
+        "Layout bọc Provider",
+        "Nút ở trang chi tiết",
+        "Kiểm tra reload"
+      ],
+      "deliverables": [
+        "Giỏ hàng bền vững qua reload"
+      ],
+      "acceptance_criteria": [
+        "Badge tăng, reload vẫn giữ",
+        "Lint sạch set-state-in-effect"
+      ],
+      "verification": [
+        "Replay: lint + build; E2E Chromium thêm giỏ"
+      ],
+      "knowledge": [
+        "React docs useReducer"
+      ],
+      "troubleshooting": [
+        "Thiếu 'use client'",
+        "useCart ngoài Provider"
+      ],
+      "reflection": "Vì sao không đọc localStorage khi render ở server?",
+      "labels": [
+        "phase-1",
+        "verified"
+      ],
+      "issue_file": "issues/WEB-005.md"
+    },
+    {
+      "id": "WEB-006",
+      "title": "Trang giỏ hàng, form thanh toán và trang cảm ơn",
+      "milestone": "M1",
+      "depends_on": [
+        "WEB-005"
+      ],
+      "kind": "lab",
+      "estimated_hours": 5,
+      "verification_status": "verified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Controlled input, FormData",
+        "Validation thuần",
+        "searchParams + Suspense"
+      ],
+      "steps": [
+        "CartView + /cart",
+        "checkout.ts",
+        "CheckoutForm + /checkout",
+        "Trang success",
+        "4 kịch bản"
+      ],
+      "deliverables": [
+        "/cart, /checkout, /checkout/success"
+      ],
+      "acceptance_criteria": [
+        "Form trống báo 3 lỗi",
+        "Build có ◐ /checkout/success"
+      ],
+      "verification": [
+        "Replay: build; E2E Chromium validation"
+      ],
+      "knowledge": [
+        "MDN FormData"
+      ],
+      "troubleshooting": [
+        "Hook gọi sau return sớm"
+      ],
+      "reflection": "Vì sao backend vẫn phải validate lại?",
+      "labels": [
+        "phase-1",
+        "verified"
+      ],
+      "issue_file": "issues/WEB-006.md"
+    },
+    {
+      "id": "WEB-007",
+      "title": "Tìm kiếm không dấu & lọc danh mục bằng URL",
+      "milestone": "M1",
+      "depends_on": [
+        "WEB-006"
+      ],
+      "kind": "lab",
+      "estimated_hours": 3,
+      "verification_status": "verified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "URL là state",
+        "next/form",
+        "Unicode NFD"
+      ],
+      "steps": [
+        "searchProducts",
+        "ProductFilters",
+        "Trang đọc searchParams trong Suspense",
+        "Kiểm tra + preview"
+      ],
+      "deliverables": [
+        "Bộ lọc trên /products"
+      ],
+      "acceptance_criteria": [
+        "so tay → Sổ tay A5",
+        "◐ /products"
+      ],
+      "verification": [
+        "Replay: build + preview curl"
+      ],
+      "knowledge": [
+        "MDN String.normalize"
+      ],
+      "troubleshooting": [
+        "Bỏ Suspense → lỗi prerender"
+      ],
+      "reflection": "Ưu điểm của lưu bộ lọc trong URL?",
+      "labels": [
+        "phase-1",
+        "verified"
+      ],
+      "issue_file": "issues/WEB-007.md"
+    },
+    {
+      "id": "WEB-008",
+      "title": "Chất lượng: unit test Vitest, test component, error boundary",
+      "milestone": "M1",
+      "depends_on": [
+        "WEB-007"
+      ],
+      "kind": "lab",
+      "estimated_hours": 4,
+      "verification_status": "verified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Vitest + jsdom + Testing Library",
+        "AAA, test đỏ",
+        "error.tsx"
+      ],
+      "steps": [
+        "Cài thư viện",
+        "vitest config/setup",
+        "Scripts",
+        "Test cart",
+        "Test checkout/search",
+        "Test ProductCard",
+        "error.tsx",
+        "Chạy kiểm tra"
+      ],
+      "deliverables": [
+        "13 test"
+      ],
+      "acceptance_criteria": [
+        "npm test 13/13",
+        "typecheck + lint sạch"
+      ],
+      "verification": [
+        "Replay: npm test, typecheck, lint"
+      ],
+      "knowledge": [
+        "Vitest docs"
+      ],
+      "troubleshooting": [
+        "@types/node@20 ERESOLVE",
+        "alias @"
+      ],
+      "reflection": "Test nào bảo vệ bạn tốt nhất khi refactor reducer?",
+      "labels": [
+        "phase-1",
+        "verified"
+      ],
+      "issue_file": "issues/WEB-008.md"
+    },
+    {
+      "id": "WEB-009",
+      "title": "CI/CD GitHub Actions và deploy production (cổng Giai đoạn 1)",
+      "milestone": "M1",
+      "depends_on": [
+        "WEB-008"
+      ],
+      "kind": "release",
+      "estimated_hours": 4,
+      "verification_status": "draft/unverified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "CI vs Continuous Delivery/Deployment",
+        "Secret & token quyền tối thiểu",
+        "Chặn Worker quá lớn"
+      ],
+      "steps": [
+        "check-worker-size.mjs",
+        "web.yml",
+        "API Token",
+        "GitHub secrets",
+        "PR thử",
+        "Merge & deploy",
+        "Tự đánh giá"
+      ],
+      "deliverables": [
+        ".github/workflows/web.yml",
+        "URL production"
+      ],
+      "acceptance_criteria": [
+        "PR không deploy",
+        "Merge → deploy xanh"
+      ],
+      "verification": [
+        "Replay: size check + YAML parse; Actions thật: chưa chạy"
+      ],
+      "knowledge": [
+        "GitHub Actions docs"
+      ],
+      "troubleshooting": [
+        "Authentication error 10000",
+        "lock file not in sync"
+      ],
+      "reflection": "Rủi ro nào nếu PR cũng được deploy?",
+      "labels": [
+        "phase-1",
+        "needs-cloudflare-account"
+      ],
+      "issue_file": "issues/WEB-009.md"
+    },
+    {
+      "id": "API-001",
+      "title": "NestJS chạy bên trong Cloudflare Worker (spike đạt/không đạt)",
+      "milestone": "M2",
+      "depends_on": [
+        "WEB-009"
+      ],
+      "kind": "lab",
+      "estimated_hours": 6,
+      "verification_status": "draft/unverified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "httpServerHandler + nodejs_compat",
+        "Decorator metadata: nest build trước, Wrangler sau",
+        "Top-level bootstrap và giới hạn CPU/startup"
+      ],
+      "steps": [
+        "nest new",
+        "Dọn scaffold",
+        "Cài thư viện",
+        "stubs + wrangler.jsonc",
+        "Kiểu cloudflare",
+        "Health/app.setup/module",
+        "worker.ts",
+        "Scripts + chạy",
+        "Deploy & đo",
+        "Commit"
+      ],
+      "deliverables": [
+        "api/ chạy trên workerd",
+        "Số đo Startup/CPU"
+      ],
+      "acceptance_criteria": [
+        "/api/health → ok",
+        "CORS đúng",
+        "gzip < 2.8 MB"
+      ],
+      "verification": [
+        "Replay: build, dev, health, CORS, size"
+      ],
+      "knowledge": [
+        "ADR-0002",
+        "NestJS FAQ Workers"
+      ],
+      "troubleshooting": [
+        "Could not resolve @nestjs/microservices",
+        "Nest can't resolve dependencies"
+      ],
+      "reflection": "Bạn sẽ làm gì nếu số đo CPU không đạt?",
+      "labels": [
+        "phase-2",
+        "needs-cloudflare-account"
+      ],
+      "issue_file": "issues/API-001.md"
+    },
+    {
+      "id": "API-002",
+      "title": "Database D1: schema, migration, dữ liệu mẫu và DI",
+      "milestone": "M2",
+      "depends_on": [
+        "API-001"
+      ],
+      "kind": "lab",
+      "estimated_hours": 4,
+      "verification_status": "draft/unverified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "D1/SQLite, migration",
+        "Constraint CHECK/UNIQUE",
+        "Provider useFactory + Symbol token"
+      ],
+      "steps": [
+        "d1 create",
+        "Binding",
+        "Migration 0001/0002",
+        "Apply local + thử CHECK",
+        "d1.types + DatabaseModule",
+        "Health truy vấn DB",
+        "Apply remote",
+        "Commit"
+      ],
+      "deliverables": [
+        "migrations/",
+        "DatabaseModule"
+      ],
+      "acceptance_criteria": [
+        "health products 8",
+        "CHECK constraint lỗi đúng"
+      ],
+      "verification": [
+        "Replay: migrations local, CHECK, health"
+      ],
+      "knowledge": [
+        "ADR-0003",
+        "D1 docs"
+      ],
+      "troubleshooting": [
+        "no such table",
+        "binding sai tên"
+      ],
+      "reflection": "Vì sao order_items lưu lại giá?",
+      "labels": [
+        "phase-2",
+        "needs-cloudflare-account"
+      ],
+      "issue_file": "issues/API-002.md"
+    },
+    {
+      "id": "API-003",
+      "title": "Module Products: Controller → Service → Repository, DTO, phân trang",
+      "milestone": "M2",
+      "depends_on": [
+        "API-002"
+      ],
+      "kind": "lab",
+      "estimated_hours": 5,
+      "verification_status": "verified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Kiến trúc tách lớp",
+        "DTO + ValidationPipe",
+        "Prepared statement, batch"
+      ],
+      "steps": [
+        "text.ts",
+        "product.types",
+        "ListProductsQuery",
+        "Repository",
+        "Service",
+        "Controller/Module",
+        "8 curl"
+      ],
+      "deliverables": [
+        "GET /api/products, /api/products/:slug"
+      ],
+      "acceptance_criteria": [
+        "8 trường hợp đúng mã HTTP"
+      ],
+      "verification": [
+        "Replay: 8 request"
+      ],
+      "knowledge": [
+        "class-validator docs"
+      ],
+      "troubleshooting": [
+        "Thiếu @IsOptional",
+        "Thiếu transform"
+      ],
+      "reflection": "Vì sao không nối chuỗi người dùng vào SQL?",
+      "labels": [
+        "phase-2",
+        "verified"
+      ],
+      "issue_file": "issues/API-003.md"
+    },
+    {
+      "id": "API-004",
+      "title": "Đặt hàng: validation lồng nhau, tính tiền server, transaction & tồn kho",
+      "milestone": "M2",
+      "depends_on": [
+        "API-003"
+      ],
+      "kind": "lab",
+      "estimated_hours": 6,
+      "verification_status": "verified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Không tin client",
+        "db.batch transaction",
+        "Race condition + CHECK"
+      ],
+      "steps": [
+        "DTO",
+        "order.types",
+        "OrdersRepository",
+        "OrdersService",
+        "Controller/Module",
+        "7 kịch bản"
+      ],
+      "deliverables": [
+        "POST /api/orders, GET /api/orders/:code"
+      ],
+      "acceptance_criteria": [
+        "201/400/409/400/400/404 đúng",
+        "Tồn kho 12→9"
+      ],
+      "verification": [
+        "Replay: 7 kịch bản + stock"
+      ],
+      "knowledge": [
+        "D1 batch docs"
+      ],
+      "troubleshooting": [
+        "Tồn kho không giảm"
+      ],
+      "reflection": "Kể lại race condition 2 khách mua món cuối và cách hệ thống xử lý.",
+      "labels": [
+        "phase-2",
+        "verified"
+      ],
+      "issue_file": "issues/API-004.md"
+    },
+    {
+      "id": "API-005",
+      "title": "Khu vực Admin: Guard, secret và cập nhật sản phẩm",
+      "milestone": "M2",
+      "depends_on": [
+        "API-004"
+      ],
+      "kind": "lab",
+      "estimated_hours": 5,
+      "verification_status": "draft/unverified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Guard, Bearer token",
+        "Secret local/production",
+        "Timing attack, fail closed"
+      ],
+      "steps": [
+        ".dev.vars",
+        "AdminGuard",
+        "DTO",
+        "Repository create/update",
+        "Controller/Module",
+        "Kiểm tra",
+        "wrangler secret put",
+        "Commit"
+      ],
+      "deliverables": [
+        "/api/admin/*"
+      ],
+      "acceptance_criteria": [
+        "401/401/200/201/409/200/400"
+      ],
+      "verification": [
+        "Replay: 7 mã + tìm kiếm sản phẩm mới"
+      ],
+      "knowledge": [
+        "OWASP timing attack"
+      ],
+      "troubleshooting": [
+        "Quên khởi động lại sau .dev.vars"
+      ],
+      "reflection": "Vì sao token admin phải ≥ 16 ký tự và so sánh constant-time?",
+      "labels": [
+        "phase-2",
+        "needs-cloudflare-account"
+      ],
+      "issue_file": "issues/API-005.md"
+    },
+    {
+      "id": "API-006",
+      "title": "Kiểm thử backend: unit test với test double và smoke test",
+      "milestone": "M2",
+      "depends_on": [
+        "API-005"
+      ],
+      "kind": "lab",
+      "estimated_hours": 4,
+      "verification_status": "verified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Test double",
+        "Alias module trong Vitest",
+        "Smoke test + exit code"
+      ],
+      "steps": [
+        "Mock + vitest.config",
+        "Test text/guard",
+        "Test OrdersService",
+        "smoke.mjs",
+        "Chạy"
+      ],
+      "deliverables": [
+        "8 unit test, smoke.mjs"
+      ],
+      "acceptance_criteria": [
+        "8/8 test, 7/7 smoke"
+      ],
+      "verification": [
+        "Replay: npm test, lint, typecheck, smoke"
+      ],
+      "knowledge": [
+        "Vitest docs"
+      ],
+      "troubleshooting": [
+        "cloudflare:workers không load",
+        "API chưa chạy"
+      ],
+      "reflection": "DI giúp việc test dễ hơn thế nào?",
+      "labels": [
+        "phase-2",
+        "verified"
+      ],
+      "issue_file": "issues/API-006.md"
+    },
+    {
+      "id": "API-007",
+      "title": "Nối frontend với API: Service Binding, đặt hàng thật, CORS",
+      "milestone": "M2",
+      "depends_on": [
+        "API-006"
+      ],
+      "kind": "implementation",
+      "estimated_hours": 6,
+      "verification_status": "draft/unverified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Service Binding vs URL public",
+        "getCloudflareContext",
+        "NEXT_PUBLIC_* và server-only",
+        "vi.mock"
+      ],
+      "steps": [
+        "ALLOWED_ORIGINS",
+        "server-only + binding",
+        "api.ts + products.ts",
+        "Trang chi tiết động",
+        "Env files",
+        "CheckoutForm + success",
+        "Test + scripts",
+        "Chạy 2 app",
+        "Deploy API rồi web",
+        "Commit"
+      ],
+      "deliverables": [
+        "Web dùng dữ liệu D1, đơn thật"
+      ],
+      "acceptance_criteria": [
+        "4 kịch bản local",
+        "Đơn production"
+      ],
+      "verification": [
+        "Replay: next dev qua binding, E2E Chromium, error boundary khi API tắt"
+      ],
+      "knowledge": [
+        "ADR-0004",
+        "OpenNext bindings"
+      ],
+      "troubleshooting": [
+        "CORS",
+        "env.API undefined"
+      ],
+      "reflection": "Vì sao không để trình duyệt gọi API cho cả việc đọc sản phẩm?",
+      "labels": [
+        "phase-2",
+        "needs-cloudflare-account"
+      ],
+      "issue_file": "issues/API-007.md"
+    },
+    {
+      "id": "API-008",
+      "title": "CI/CD API, log, rollback và chốt ADR-0002 (cổng Giai đoạn 2)",
+      "milestone": "M2",
+      "depends_on": [
+        "API-007"
+      ],
+      "kind": "release",
+      "estimated_hours": 5,
+      "verification_status": "draft/unverified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Migration trong pipeline",
+        "wrangler tail/rollback",
+        "Đọc CPU p50/p99"
+      ],
+      "steps": [
+        "Quyền D1 cho token",
+        "api.yml",
+        "Biến API_BASE_URL",
+        "Chạy check local",
+        "PR → merge",
+        "Đo CPU",
+        "Diễn tập rollback",
+        "Tự đánh giá"
+      ],
+      "deliverables": [
+        ".github/workflows/api.yml",
+        "ADR-0002 có số đo"
+      ],
+      "acceptance_criteria": [
+        "Pipeline xanh + smoke",
+        "Rollback thành công"
+      ],
+      "verification": [
+        "Replay: lệnh job check + YAML parse"
+      ],
+      "knowledge": [
+        "Wrangler rollback docs"
+      ],
+      "troubleshooting": [
+        "Token thiếu quyền D1",
+        "Thiếu API_BASE_URL"
+      ],
+      "reflection": "Vì sao rollback code không rollback database, và điều đó ảnh hưởng cách viết migration?",
+      "labels": [
+        "phase-2",
+        "needs-cloudflare-account"
+      ],
+      "issue_file": "issues/API-008.md"
+    },
+    {
+      "id": "CF-001",
+      "title": "Tên miền riêng: DNS, Custom Domains cho Worker và SSL/TLS",
+      "milestone": "M3",
+      "depends_on": [
+        "API-008"
+      ],
+      "kind": "lab",
+      "estimated_hours": 4,
+      "verification_status": "draft/unverified",
+      "verification_evidence": null,
+      "learning_objectives": [
+        "Zone, nameserver",
+        "Workers Custom Domains",
+        "Tắt workers.dev để không vượt WAF"
+      ],
+      "steps": [
+        "Có domain trong Cloudflare",
+        "SSL/TLS",
+        "Domain cho API",
+        "Domain cho web",
+        "CI + kiểm tra workers.dev tắt",
+        "Commit"
+      ],
+      "deliverables": [
+        "shop.<domain>, api.<domain>"
+      ],
+      "acceptance_criteria": [
+        "Web chạy trên 4G",
+        "workers.dev không còn trả health"
+      ],
+      "verification": [
+        "Rà soát cấu hình theo tài liệu"
+      ],
+      "knowledge": [
+        "Workers Custom Domains docs"
+      ],
+      "troubleshooting": [
+        "externally managed DNS records",
+        "SSL chưa cấp"
+      ],
+      "reflection": "Vì sao để workers.dev bật là một lỗ hổng?",
+      "labels": [
+        "phase-3",
+        "needs-cloudflare-account",
+        "costs-money"
+      ],
+      "issue_file": "issues/CF-001.md"
+    },
+    {
+      "id": "CF-002",
+      "title": "Caching: Workers Cache, Cache-Control, Cache-Tag và purge",
+      "milestone": "M3",
+      "depends_on": [
+        "CF-001"
+      ],
+      "kind": "lab",
+      "estimated_hours": 5,
+      "verification_status": "draft/unverified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Workers Cache vs Cache Rules",
+        "Cache-Control/no-store/bypass",
+        "Cache-Tag + purge"
+      ],
+      "steps": [
+        "Bật cache",
+        "Header sản phẩm/đơn hàng",
+        "Purge khi admin sửa",
+        "Kiểm tra local",
+        "Đo HIT/MISS + purge",
+        "Commit"
+      ],
+      "deliverables": [
+        "Cache cho GET /api/products"
+      ],
+      "acceptance_criteria": [
+        "Header đúng",
+        "HIT sau lần 2"
+      ],
+      "verification": [
+        "Replay: header + test; HIT thật chưa đo"
+      ],
+      "knowledge": [
+        "Workers Cache docs"
+      ],
+      "troubleshooting": [
+        "Luôn MISS: chưa deploy cache.enabled"
+      ],
+      "reflection": "Dữ liệu nào tuyệt đối không được cache và vì sao?",
+      "labels": [
+        "phase-3"
+      ],
+      "issue_file": "issues/CF-002.md"
+    },
+    {
+      "id": "CF-003",
+      "title": "Firewall: WAF custom rules và Free Managed Ruleset",
+      "milestone": "M3",
+      "depends_on": [
+        "CF-002"
+      ],
+      "kind": "lab",
+      "estimated_hours": 3,
+      "verification_status": "draft/unverified",
+      "verification_evidence": null,
+      "learning_objectives": [
+        "WAF custom rule",
+        "Defense in depth",
+        "Block vs Challenge với API"
+      ],
+      "steps": [
+        "Lấy IP",
+        "Rule dò quét",
+        "Rule admin theo IP",
+        "Rule phương thức",
+        "Managed ruleset",
+        "Thử nghiệm",
+        "Ghi cấu hình"
+      ],
+      "deliverables": [
+        "3 custom rules",
+        "notes/cloudflare-security.md"
+      ],
+      "acceptance_criteria": [
+        "403 cho /wp-admin, DELETE; admin từ 4G bị 403"
+      ],
+      "verification": [
+        "Chưa chạy: cần zone"
+      ],
+      "knowledge": [
+        "WAF custom rules docs"
+      ],
+      "troubleshooting": [
+        "Quên OPTIONS làm hỏng CORS"
+      ],
+      "reflection": "Vì sao không dùng Managed Challenge cho API JSON?",
+      "labels": [
+        "phase-3",
+        "needs-cloudflare-account"
+      ],
+      "issue_file": "issues/CF-003.md"
+    },
+    {
+      "id": "CF-004",
+      "title": "Rate limiting: chống spam đặt hàng",
+      "milestone": "M3",
+      "depends_on": [
+        "CF-003"
+      ],
+      "kind": "lab",
+      "estimated_hours": 2,
+      "verification_status": "draft/unverified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Rate limiting gói Free (1 rule, IP, 10 s)",
+        "HTTP 429"
+      ],
+      "steps": [
+        "Script kiểm thử",
+        "Tạo rule",
+        "Kiểm tra",
+        "Thông báo lỗi",
+        "Ghi lại & commit"
+      ],
+      "deliverables": [
+        "rate-limit-test.mjs",
+        "1 rule"
+      ],
+      "acceptance_criteria": [
+        "Thấy 429, hết sau ~10 s"
+      ],
+      "verification": [
+        "Replay: script local 15×400"
+      ],
+      "knowledge": [
+        "Rate limiting rules docs"
+      ],
+      "troubleshooting": [
+        "Sai host/path"
+      ],
+      "reflection": "Vì sao chặn ở biên tốt hơn tự đếm trong NestJS?",
+      "labels": [
+        "phase-3",
+        "needs-cloudflare-account"
+      ],
+      "issue_file": "issues/CF-004.md"
+    },
+    {
+      "id": "CF-005",
+      "title": "Chống bot: Turnstile cho đặt hàng + Bot Fight Mode",
+      "milestone": "M3",
+      "depends_on": [
+        "CF-004"
+      ],
+      "kind": "implementation",
+      "estimated_hours": 6,
+      "verification_status": "draft/unverified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "Turnstile sitekey/secret, siteverify",
+        "Explicit rendering",
+        "Trade-off Bot Fight Mode"
+      ],
+      "steps": [
+        "TurnstileGuard + test",
+        "Kiểm tra backend",
+        "TurnstileWidget + form",
+        "E2E local",
+        "Khoá thật",
+        "Bot Fight Mode",
+        "Commit"
+      ],
+      "deliverables": [
+        "Turnstile trên checkout"
+      ],
+      "acceptance_criteria": [
+        "403 không token, 201 có token",
+        "Quyết định Bot Fight Mode"
+      ],
+      "verification": [
+        "Replay: 11 test, siteverify thật với khoá test, E2E Chromium"
+      ],
+      "knowledge": [
+        "Turnstile docs"
+      ],
+      "troubleshooting": [
+        "503 thiếu secret",
+        "token dùng lại"
+      ],
+      "reflection": "Bot Fight Mode giúp gì và gây phiền gì cho chính bạn?",
+      "labels": [
+        "phase-3",
+        "needs-cloudflare-account"
+      ],
+      "issue_file": "issues/CF-005.md"
+    },
+    {
+      "id": "CF-006",
+      "title": "Header bảo mật (CSP), HSTS và rà soát bảo mật",
+      "milestone": "M3",
+      "depends_on": [
+        "CF-005"
+      ],
+      "kind": "lab",
+      "estimated_hours": 4,
+      "verification_status": "draft/unverified",
+      "verification_evidence": "evidence/verification.json",
+      "learning_objectives": [
+        "CSP và trade-off unsafe-inline",
+        "HSTS an toàn",
+        "Checklist bảo mật"
+      ],
+      "steps": [
+        "headers() trong next.config",
+        "Kiểm tra preview",
+        "Deploy + chấm điểm",
+        "HSTS",
+        "Checklist 10 mục"
+      ],
+      "deliverables": [
+        "Header bảo mật",
+        "notes/security-review.md"
+      ],
+      "acceptance_criteria": [
+        "Header có mặt, đặt hàng vẫn chạy, không lỗi CSP"
+      ],
+      "verification": [
+        "Replay: header + E2E Chromium 0 lỗi console"
+      ],
+      "knowledge": [
+        "MDN CSP"
+      ],
+      "troubleshooting": [
+        "Turnstile bị CSP chặn",
+        "connect-src sai"
+      ],
+      "reflection": "Vì sao triển khai CSP mới bằng Report-Only trước?",
+      "labels": [
+        "phase-3",
+        "needs-cloudflare-account"
+      ],
+      "issue_file": "issues/CF-006.md"
+    },
+    {
+      "id": "CAP-001",
+      "title": "Tốt nghiệp: nghiệm thu, diễn tập sự cố và portfolio",
+      "milestone": "M4",
+      "depends_on": [
+        "CF-006"
+      ],
+      "kind": "review",
+      "estimated_hours": 6,
+      "verification_status": "draft/unverified",
+      "verification_evidence": null,
+      "learning_objectives": [
+        "Acceptance test",
+        "Incident drill + postmortem"
+      ],
+      "steps": [
+        "Nghiệm thu với người lạ",
+        "Nghiệm thu kỹ thuật",
+        "Diễn tập 2 sự cố",
+        "README portfolio",
+        "Tự đánh giá",
+        "Dọn chi phí"
+      ],
+      "deliverables": [
+        "README portfolio",
+        "notes/incidents.md",
+        "notes/graduation.md"
+      ],
+      "acceptance_criteria": [
+        "Người lạ đặt được đơn",
+        "2 postmortem"
+      ],
+      "verification": [
+        "Do người học thực hiện trên production"
+      ],
+      "knowledge": [
+        "docs/runbook.md"
+      ],
+      "troubleshooting": [
+        "Quên export trước khi thử mất dữ liệu"
+      ],
+      "reflection": "Nếu làm lại từ đầu, bạn sẽ đổi quyết định kiến trúc nào?",
+      "labels": [
+        "capstone"
+      ],
+      "issue_file": "issues/CAP-001.md"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Replay log API-003 — 2026-12-16T08:06:08+00:00
+
+$ (cd /home/claude/replay/shop-mini/api && mkdir -p src/common src/products/dto)  # exit=0 0.0s
+
+wrote api/src/common/text.ts (359 chars)
+wrote api/src/products/product.types.ts (721 chars)
+wrote api/src/products/dto/list-products.query.ts (871 chars)
+wrote api/src/products/products.repository.ts (2488 chars)
+wrote api/src/products/products.service.ts (1707 chars)
+wrote api/src/products/products.controller.ts (783 chars)
+wrote api/src/products/products.module.ts (542 chars)
+wrote api/src/app.module.ts (433 chars)
+
+$ (cd /home/claude/replay/shop-mini/api && npm run build)  # exit=0 2.0s
+
+> api@0.0.1 build
+> nest build
+
+
+CHECK PASS: list paginated {"items":[{"id":1,"slug":"so-tay-a5-kraft","name":"Sổ tay A5 bìa Kraft","description":"Sổ 120 trang giấy chấm (dot grid)
+CHECK PASS: search {"items":[{"id":1,"slug":"so-tay-a5-kraft","name":"Sổ tay A5 bìa Kraft","description":"Sổ 120 trang giấy chấm (dot grid)
+CHECK PASS: filter {"items":[{"id":4,"slug":"but-gel-0-5","name":"Bút gel 0.5mm (hộp 5 cây)","descr
+CHECK PASS: ?limit=500 -> 400 {"message":["limit must not be greater than 50"],"error":"Bad Request","statusCode":400}
+CHECK PASS: ?category=xyz -> 400 {"message":["category must be one of the following values: so-tay, but, binh-nuoc"],"error":"Bad Request","statusCode":4
+CHECK PASS: ?foo=1 -> 400 {"message":["property foo should not exist"],"error":"Bad Request","statusCode":400}
+CHECK PASS: detail 200 
+CHECK PASS: detail 404 {"message":"Không tìm thấy sản phẩm \"khong-co\"","error":"Not Found","statusCode":404}

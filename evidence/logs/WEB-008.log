@@ -1,0 +1,139 @@
+# Replay log WEB-008 — 2026-12-16T08:04:43+00:00
+
+$ (cd /home/claude/replay/shop-mini/web && npm install -D @types/node@24 vitest@5.1.2 @vitejs/plugin-react@6.3.1 jsdom@31.3.0    @testing-library/react@16.3.3 @testing-library/jest-dom@8.0.0 @testing-library/dom@10.4.2)  # exit=0 8.3s
+
+added 78 packages, changed 2 packages, and audited 691 packages in 8s
+
+205 packages are looking for funding
+  run `npm fund` for details
+
+4 moderate severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-import@2.32.0
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   peer eslint@"^6.0.0 || ^7.0.0 || >=8.0.0" from @eslint-community/eslint-utils@4.10.1
+npm warn   node_modules/@eslint-community/eslint-utils
+npm warn     @eslint-community/eslint-utils@"^4.9.1" from @typescript-eslint/utils@8.76.0
+npm warn     node_modules/@typescript-eslint/utils
+npm warn     1 more (eslint)
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn   eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.2
+npm warn   node_modules/eslint-config-next
+npm warn   1 more (eslint-import-resolver-typescript)
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn     eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.2
+npm warn     node_modules/eslint-config-next
+npm warn     1 more (eslint-import-resolver-typescript)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   peer eslint@"^6.0.0 || ^7.0.0 || >=8.0.0" from @eslint-community/eslint-utils@4.10.1
+npm warn   node_modules/@eslint-community/eslint-utils
+npm warn     @eslint-community/eslint-utils@"^4.9.1" from @typescript-eslint/utils@8.76.0
+npm warn     node_modules/@typescript-eslint/utils
+npm warn     1 more (eslint)
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn   eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.2
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn     eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.2
+npm warn     node_modules/eslint-config-next
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-react@7.37.5
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   peer eslint@"^6.0.0 || ^7.0.0 || >=8.0.0" from @eslint-community/eslint-utils@4.10.1
+npm warn   node_modules/@eslint-community/eslint-utils
+npm warn     @eslint-community/eslint-utils@"^4.9.1" from @typescript-eslint/utils@8.76.0
+npm warn     node_modules/@typescript-eslint/utils
+npm warn     1 more (eslint)
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn   eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.2
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn     eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.2
+npm warn     node_modules/eslint-config-next
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   workerd@1.20261208.1 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+wrote web/vitest.config.mts (685 chars)
+wrote web/vitest.setup.ts (327 chars)
+wrote web/src/lib/cart.test.ts (1965 chars)
+wrote web/src/lib/checkout.test.ts (628 chars)
+wrote web/src/lib/products.test.ts (626 chars)
+wrote web/src/components/ProductCard.test.tsx (886 chars)
+wrote web/src/app/error.tsx (683 chars)
+merged scripts into web/package.json
+
+$ (cd /home/claude/replay/shop-mini/web && npm test)  # exit=0 2.7s
+
+> web@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/claude/replay/shop-mini/web
+
+
+ Test Files  4 passed (4)
+      Tests  13 passed (13)
+   Start at  15:04:52
+   Duration  2.37s (environment 71%, setup 17%, transform 5%, tests 4%, import 3%, worker 1%)
+
+    Isolate  4 workers spawned · ~438ms startup each (spawn + environment, per file)
+             at least ~1.31s faster with isolate: false — reuses workers across files instead of one per file
+
+
+CHECK PASS: 13 tests pass %)
+
+    Isolate  4 workers spawned · ~438ms startup each (spawn + environment, per file)
+             at least ~1.31s faster with isolate: false — reuses workers across files instead of one per file
+
+
+
+$ (cd /home/claude/replay/shop-mini/web && npm run typecheck)  # exit=0 2.5s
+
+> web@0.1.0 typecheck
+> tsc --noEmit
+
+
+
+$ (cd /home/claude/replay/shop-mini/web && npm run lint)  # exit=0 1.9s
+
+> web@0.1.0 lint
+> eslint
+
+

@@ -1,0 +1,46 @@
+# Replay log CF-004 — 2026-12-16T08:10:47+00:00
+wrote api/scripts/rate-limit-test.mjs (1050 chars)
+
+$ (cd /home/claude/replay/shop-mini/api && npm run build)  # exit=0 1.9s
+
+> api@0.0.1 build
+> nest build
+
+
+
+$ (cd /home/claude/replay/shop-mini/api && node scripts/rate-limit-test.mjs)  # exit=0 0.2s
+#1: 400
+#2: 400
+#3: 400
+#4: 400
+#5: 400
+#6: 400
+#7: 400
+#8: 400
+#9: 400
+#10: 400
+#11: 400
+#12: 400
+#13: 400
+#14: 400
+#15: 400
+Tổng hợp theo mã HTTP: { '400': 15 }
+ℹ️ Chưa thấy 429: kiểm tra lại rule trên dashboard
+
+CHECK PASS: local run: no 429 (no zone rule) 0
+#3: 400
+#4: 400
+#5: 400
+#6: 400
+#7: 400
+#8: 400
+#9: 400
+#10: 400
+#11: 400
+#12: 400
+#13: 400
+#14: 400
+#15: 400
+Tổng hợp theo mã HTTP: { '400': 15 }
+ℹ️ Chưa thấy 429: kiểm tra lại rule trên dashboard
+
