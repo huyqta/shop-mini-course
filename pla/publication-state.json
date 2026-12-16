@@ -1,8 +1,116 @@
 {
   "schema_version": "1.0",
-  "status": "not_published",
-  "repo": null,
-  "issues": {},
-  "milestones": {},
-  "last_verified_at": null
+  "status": "published",
+  "repo": "https://github.com/huyqta/shop-mini-course",
+  "reference_repo": "https://github.com/huyqta/shop-mini-reference (private; branches main, web-history, api-history)",
+  "issues": {
+    "FND-001": {
+      "number": 1,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/1"
+    },
+    "ENV-001": {
+      "number": 2,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/2"
+    },
+    "WEB-001": {
+      "number": 3,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/3"
+    },
+    "WEB-002": {
+      "number": 4,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/4"
+    },
+    "WEB-003": {
+      "number": 5,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/5"
+    },
+    "WEB-004": {
+      "number": 6,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/6"
+    },
+    "WEB-005": {
+      "number": 7,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/7"
+    },
+    "WEB-006": {
+      "number": 8,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/8"
+    },
+    "WEB-007": {
+      "number": 9,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/9"
+    },
+    "WEB-008": {
+      "number": 10,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/10"
+    },
+    "WEB-009": {
+      "number": 11,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/11"
+    },
+    "API-001": {
+      "number": 12,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/12"
+    },
+    "API-002": {
+      "number": 13,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/13"
+    },
+    "API-003": {
+      "number": 14,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/14"
+    },
+    "API-004": {
+      "number": 15,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/15"
+    },
+    "API-005": {
+      "number": 16,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/16"
+    },
+    "API-006": {
+      "number": 17,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/17"
+    },
+    "API-007": {
+      "number": 18,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/18"
+    },
+    "API-008": {
+      "number": 19,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/19"
+    },
+    "CF-001": {
+      "number": 20,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/20"
+    },
+    "CF-002": {
+      "number": 21,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/21"
+    },
+    "CF-003": {
+      "number": 22,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/22"
+    },
+    "CF-004": {
+      "number": 23,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/23"
+    },
+    "CF-005": {
+      "number": 24,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/24"
+    },
+    "CF-006": {
+      "number": 25,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/25"
+    },
+    "CAP-001": {
+      "number": 26,
+      "url": "https://github.com/huyqta/shop-mini-course/issues/26"
+    }
+  },
+  "milestones": {
+    "note": "GitHub milestones không tạo được bằng công cụ hiện có; dùng label M0–M4"
+  },
+  "last_verified_at": "2026-12-16T08:23:00Z"
 }
